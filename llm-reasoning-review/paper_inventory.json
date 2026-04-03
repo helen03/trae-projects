@@ -1,0 +1,266 @@
+[
+  {
+    "filename": "100 Days After DeepSeek-R1_ A Survey on Replication Studies and More  Directions for Reasoning Language Models.pdf",
+    "title": "100 DAYS AFTER DEEPSEEK-R1:",
+    "num_pages": 36,
+    "abstract": null
+  },
+  {
+    "filename": "2504.13958v1.pdf",
+    "title": "ToolRL: Reward is All Tool Learning Needs",
+    "num_pages": 19,
+    "abstract": "Current Large Language Models (LLMs) of-\ntenundergosupervisedfine-tuning(SFT)toac-\nquiretoolusecapabilities.However,SFTstrug-\nglestogeneralizetounfamiliarorcomplextool\nuse scenarios. Recent advancements in rein-\nforcementlearning(RL),particularlywithR1-\nlikemodels,havedemonstratedpromisingrea-\nsoningandgeneralizationabilities. Yet,reward\ndesignfortoolusepresentsuniquechallenges:\nmultipletoolsmaybeinvokedwithdiversepa-\nrameters, and coarse-grained reward signals,\nsuchasanswermatching,failtoofferthefine-\ngrainedfeedbackrequiredforeffectivelearning. Figure 1: SFT on distilled deep-thinking trajectories\nIn this work, we present the first comprehen- suffersfromoverthinkingandlimitedgeneralization.\nsivestudyonrewarddesignfortoolselection\nandapplicationtaskswithintheRLparadigm.\nWesystematicallyex"
+  },
+  {
+    "filename": "A Comprehensive Survey in LLM(-Agent) Full Stack Safety_ Data, Training  and Deployment.pdf",
+    "title": "JOURNALOFLATEXCLASSFILES,VOL.14,NO.8,AUGUST2015 1",
+    "num_pages": 69,
+    "abstract": null
+  },
+  {
+    "filename": "A Comprehensive Survey of Continual Learning_ Theory, Method and_  Application.pdf",
+    "title": "JOURNALOFLATEXCLASSFILES,VOL.14,NO.8,AUGUST2015 1",
+    "num_pages": 33,
+    "abstract": "—Tocopewithreal-worlddynamics,anintelligentsystemneedstoincrementallyacquire,update,accumulate,andexploit\nknowledgethroughoutitslifetime.Thisability,knownascontinuallearning,providesafoundationforAIsystemstodevelopthemselves\nadaptively.Inageneralsense,continuallearningisexplicitlylimitedbycatastrophicforgetting,wherelearninganewtaskusually\nresultsinadramaticperformancedegradationoftheoldtasks.Beyondthis,increasinglynumerousadvanceshaveemergedinrecent\nyearsthatlargelyextendtheunderstandingandapplicationofcontinuallearning.Thegrowingandwidespreadinterestinthisdirection\ndemonstratesitsrealisticsignificanceaswellascomplexity.Inthiswork,wepresentacomprehensivesurveyofcontinuallearning,\nseekingtobridgethebasicsettings,theoreticalfoundations,representativemethods,andpracticalapplications.Basedone"
+  },
+  {
+    "filename": "A Minimalist Approach to LLM Reasoning_ from Rejection Sampling to  Reinforce.pdf",
+    "title": "A Minimalist Approach to LLM Reasoning: from Rejection",
+    "num_pages": 13,
+    "abstract": "Reinforcementlearning(RL)hasbecomeaprevailingapproachforfine-tuninglargelanguagemodels\n(LLMs)oncomplexreasoningtasks. Amongrecentmethods,GRPOstandsoutforitsempiricalsuccess\nintrainingmodelssuchasDeepSeek-R1,yetthesourcesofitseffectivenessremainpoorlyunderstood. In\nthiswork,werevisitGRPOfromareinforce-likealgorithmperspectiveandanalyzeitscorecomponents.\nSurprisingly, we find that a simple rejection sampling baseline, RAFT, which trains only on positively\nrewarded samples, yields competitive performance than GRPO and PPO. Our ablation studies reveal\nthat GRPO’s main advantage arises from discarding prompts with entirely incorrect responses, rather\nthan from its reward normalization. Motivated by this insight, we propose Reinforce-Rej, a minimal\nextensionofpolicygradientthatfiltersbothentirel"
+  },
+  {
+    "filename": "A Survey of Frontiers in LLM Reasoning_ Inference Scaling, Learning to Reason, and Agentic Systems.pdf",
+    "title": "A Survey of Frontiers in LLM Reasoning: Inference Scaling,",
+    "num_pages": 75,
+    "abstract": null
+  },
+  {
+    "filename": "A Survey of Personalization_ From RAG to Agent.pdf",
+    "title": "ASurveyofPersonalization:FromRAGtoAgent",
+    "num_pages": 25,
+    "abstract": "ingwithcreditispermitted.Tocopyotherwise,orrepublish,toposton\nserversortoredistributetolists,requirespriorspecificpermissionand/orafee.Requestpermissionsfrompermissions@acm.org.\n©2018Copyrightheldbytheowner/author(s).PublicationrightslicensedtoACM.\nManuscriptsubmittedtoACM\n1\n5202\nrpA\n41\n]R"
+  },
+  {
+    "filename": "A Survey on Test-Time Scaling in Large Language Models_ What, How,  Where, and How Well_.pdf",
+    "title": "A Survey on Test-Time Scaling in Large Language Models:",
+    "num_pages": 43,
+    "abstract": "Asenthusiasmforscalingcomputation(dataandparameters)inthepretrainingeragraduallydiminished,\ntest-timescaling(TTS)—alsoreferredtoas“test-timecomputing”—hasemergedasaprominentresearch\nfocus. RecentstudiesdemonstratethatTTScanfurtherelicittheproblem-solvingcapabilitiesoflarge\nlanguagemodels(LLMs),enablingsignificantbreakthroughsnotonlyinspecializedreasoningtasks,such\nasmathematicsandcoding,butalsoingeneraltaskslikeopen-endedQ&A.However,despitetheexplosion\nofrecenteffortsinthisarea,thereremainsanurgentneedforacomprehensivesurveyofferingsystemic\nunderstanding. Tofillthisgap,weproposeaunified,hierarchicalframeworkstructuredalongfourcore\ndimensionsofTTSresearch: whattoscale,howtoscale,wheretoscale,andhowwelltoscale. Building\nuponthistaxonomy,weconductanextensivereviewofmethods,applicationscenario"
+  },
+  {
+    "filename": "Agentic Large Language Models, a survey.pdf",
+    "title": "Agentic Large Language Models, a survey",
+    "num_pages": 76,
+    "abstract": "1\nContents 1"
+  },
+  {
+    "filename": "Back to Basics_ Let Denoising Generative Models Denoise.pdf",
+    "title": "Back to Basics: Let Denoising Generative Models Denoise",
+    "num_pages": 18,
+    "abstract": "input\nToday’sdenoisingdiffusionmodelsdonot“denoise”inthe\nclassical sense,"
+  },
+  {
+    "filename": "Beyond the 80_20 Rule_ High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning.pdf",
+    "title": "Firstversion: June2,2025;lastrevised: November13,2025.",
+    "num_pages": 25,
+    "abstract": "ReinforcementLearningwithVerifiableRewards(RLVR)hasemergedasapowerful\napproachtoenhancingthereasoningcapabilitiesofLargeLanguageModels(LLMs),\nwhileitsmechanismsarenotyetwellunderstood. Inthiswork,weundertakeapio-\nneeringexplorationofRLVRthroughthenovelperspectiveoftokenentropypatterns,\ncomprehensivelyanalyzinghowdifferenttokensinfluencereasoningperformance. By\nexaminingtokenentropypatternsinChain-of-Thought(CoT)reasoning,weobserve\nthatonlyasmallfractionoftokensexhibithighentropy,andthesetokensactascritical\nforksthatsteerthemodeltowarddiversereasoningpathways. Furthermore,studying\nhowentropypatternsevolveduringRLVRtrainingrevealsthatRLVRlargelyadheres\ntothebasemodel’sentropypatterns,primarilyadjustingtheentropyofhigh-entropy\ntokens. Thesefindingshighlightthesignificanceofhigh-entropytokens("
+  },
+  {
+    "filename": "Combinatorial Optimization for All_ Using LLMs to Aid Non-Experts in Improving Optimization Algorithms.pdf",
+    "title": "COMBINATORIAL OPTIMIZATION FOR ALL:",
+    "num_pages": 19,
+    "abstract": "LargeLanguageModels(LLMs)haveshownnotablepotentialincodegenerationforoptimization\nalgorithms, unlocking exciting new opportunities. This paper examines how LLMs, rather than\ncreating algorithms from scratch, can improve existing ones without the need for specialized ex-\npertise. To explore this potential, we selected 10 baseline optimization algorithms from various\ndomains (metaheuristics, reinforcement learning, deterministic, and exact methods) to solve the\nclassicTravellingSalesmanProblem. Theresultsshowthatoursimplemethodologyoftenresults\ninLLM-generatedalgorithmvariantsthatimproveoverthebaselinealgorithmsintermsofsolution\nquality,reductionincomputationaltime,andsimplificationofcodecomplexity,allwithoutrequiring\nspecializedoptimizationknowledgeoradvancedalgorithmicimplementationskills."
+  },
+  {
+    "filename": "Command A_ An Enterprise-Ready Large Language Model.pdf",
+    "title": "An Enterprise-Ready Large Language Model",
+    "num_pages": 55,
+    "abstract": "InthisreportwedescribethedevelopmentofCommandA,apowerfullargelanguagemodelpurpose-builtto\nexcel at real-world enterprise use cases. Command A is an agent-optimised and multilingual-capable model,\nwithsupportfor23languagesofglobalbusiness,andanovelhybridarchitecturebalancingefficiencywithtop\nof the range performance. It offers best-in-class Retrieval Augmented Generation (RAG) capabilities with\ngrounding and tool use to automate sophisticated business processes. These abilities are achieved through\na decentralised training approach, including self-refinement algorithms and model merging techniques. We\nalsoincluderesultsforCommandR7BwhichsharescapabilityandarchitecturalsimilaritiestoCommandA.\nWeights for both models have been released for research purposes. This technical report details our "
+  },
+  {
+    "filename": "Continuous Thought Machines.pdf",
+    "title": "Continuous Thought Machines",
+    "num_pages": 44,
+    "abstract": null
+  },
+  {
+    "filename": "Difference-in-Differences Designs_ A Practitioner's Guide.pdf",
+    "title": "Difference-in-Differences Designs: A Practitioner’s Guide",
+    "num_pages": 76,
+    "abstract": "Difference-in-differences (DiD) is arguably the most popular quasi-experimental research\ndesign. Its canonical form, with two groups and two periods, is well-understood. However,\nempirical practices can be ad hoc when researchers go beyond that simple case. This article\nprovides an organizing framework for discussing different types of DiD designs and their\nassociated DiD estimators. It discusses covariates, weights, handling multiple periods, and\nstaggered treatments. The organizational framework, however, applies to other extensions of\nDiD methods as well."
+  },
+  {
+    "filename": "Diffusion Transformers with Representation Autoencoders.pdf",
+    "title": "DIFFUSION TRANSFORMERS",
+    "num_pages": 31,
+    "abstract": "Latentgenerativemodeling,whereapretrainedautoencodermapspixelsintoala-\ntentspaceforthediffusionprocess,hasbecomethestandardstrategyforDiffusion\nTransformers (DiT); however, the autoencoder component has barely evolved.\nMostDiTscontinuetorelyontheoriginalVAEencoder,whichintroducesseveral\nlimitations: outdated backbones that compromise architectural simplicity, low-\ndimensional latent spaces that restrict information capacity, and weak represen-\ntations that result from purely reconstruction-based training and ultimately limit\ngenerative quality. In this work, we explore replacing the VAE with pretrained\nrepresentationencoders(e.g.,DINO,SigLIP,MAE)pairedwithtraineddecoders,\nformingwhatwetermRepresentationAutoencoders(RAEs). Thesemodelspro-\nvidebothhigh-qualityreconstructionsandsemanticallyri"
+  },
+  {
+    "filename": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model_.pdf",
+    "title": "Does Reinforcement Learning Really Incentivize Reasoning",
+    "num_pages": 31,
+    "abstract": null
+  },
+  {
+    "filename": "Frame Context Packing and Drift Prevention in Next-Frame-Prediction Video Diffusion Models.pdf",
+    "title": "Frame Context Packing and Drift Prevention in",
+    "num_pages": 14,
+    "abstract": "Wepresentaneuralnetworkstructure,FramePack,totrainnext-frame(ornext-\nframe-section)predictionmodelsforvideogeneration. FramePackcompresses\ninputframecontextswithframe-wiseimportancesothatmoreframescanbeen-\ncodedwithinafixedcontextlength, withmoreimportantframeshavinglonger\ncontexts. Theframeimportancecanbemeasuredusingtimeproximity,feature\nsimilarity,orhybridmetrics. Thepackingmethodallowsforinferencewiththou-\nsandsofframesandtrainingwithrelativelylargebatchsizes. Wealsopresentdrift\npreventionmethodstoaddressobservationbias(erroraccumulation),including\nearly-establishedendpoints,adjustedsamplingorders,anddiscretehistoryrepre-\nsentation. Ablationstudiesvalidatetheeffectivenessoftheanti-driftingmethodsin\nbothsingle-directionalvideostreamingandbi-directionalvideogeneration.Finally,\nweshowthat"
+  },
+  {
+    "filename": "Inference-Time Scaling for Generalist Reward Modeling.pdf",
+    "title": "Preprint. Underreview.",
+    "num_pages": 44,
+    "abstract": "Reinforcementlearning(RL)hasbeenwidelyadoptedinpost-trainingfor\nlarge language models (LLMs) at scale. Recently, the incentivization of\nreasoningcapabilitiesinLLMsfromRLindicatesthatproperlearningmeth-\nodscouldenableeffectiveinference-timescalability. AkeychallengeofRLis\nto obtain accurate reward signals for LLMs in various domains beyond\nverifiablequestionsorartificialrules. Inthiswork,weinvestigatehowto\nimproverewardmodeling(RM)withmoreinferencecomputeforgeneral\nqueries,"
+  },
+  {
+    "filename": "Intrinsic Credit Assignment for Long Horizon Interaction.pdf",
+    "title": "Intrinsic Credit Assignment for Long Horizon Interaction",
+    "num_pages": 53,
+    "abstract": "Trajectory-Level Curious Turn N Howcanwetrainagentstonavigateuncertainty I nformation-seeking\nAgent\nover long horizons? In this work, we pro-\npose ∆Belief-RL, which leverages a language\nmodel’sownintrinsicbeliefstorewardinterme-\ndiate progress. Our method utilizes the change\nin the probability a\n●\nn\nO\na\n(\ng\n1\ne\n)\nn\nin\nt\nfo\na\n. b\ns\ni\ns\nts\nig\np\nn\ner\ns\ntr\nt\na\no\nje\nt\nc\nh\nto\ne\nry\ntarget\n● All failures → No learning\nsolution for credit assignment. By training on\nsynthetic interaction data, ∆Belief-RL teaches\ninformation-seekingcapabilitiesthatconsistently\n● O(N) info. bits per trajectory\noutperform purely●ouAltlc faoilmurees- b→a Sstielld ΔBreeliwefa trradinsinfgo srignal\n● No additional critic/reward model! Intrinsic Credit Assignment → Better Training Signal\nRL, with improvements generalizing "
+  },
+  {
+    "filename": "It's All Connected_ A Journey Through Test-Time Memorization,  Attentional Bias, Retention, and Online Optimization.pdf",
+    "title": "It’s All Connected: A Journey Through Test-Time Memorization,",
+    "num_pages": 26,
+    "abstract": "Designingefficientandeffectivearchitecturalbackboneshasbeeninthecoreofresearcheffortstoenhancethe\ncapabilityoffoundationmodels.Inspiredbythehumancognitivephenomenonofattentionalbias—thenaturaltendencyto\nprioritizecertaineventsorstimuli—wereconceptualizeneuralarchitectures,includingTransformers,Titans,andmodern\nlinearrecurrentneuralnetworksasassociativememorymodulesthatlearnamappingofkeysandvaluesusinganinternal\nobjective,referredtoasattentionalbias.Surprisingly,weobservedthatmostexistingsequencemodelsleverageeither\n(1)dot-productsimilarity,or(2)ℓ2 regressionobjectivesastheirattentionalbias. Goingbeyondtheseobjectives,we\npresentasetofalternativeattentionalbiasconfigurationsalongwiththeireffectiveapproximationstostabilizetheir\ntrainingprocedure. Wethenreinterpretforgettingmechanismsinmodernd"
+  },
+  {
+    "filename": "LLMs are Greedy Agents_ Effects of RL Fine-tuning on Decision-Making  Abilities.pdf",
+    "title": "LLMs are Greedy Agents: Effects of RL",
+    "num_pages": 32,
+    "abstract": null
+  },
+  {
+    "filename": "Learning Dynamics in Continual Pre-Training for Large Language Models.pdf",
+    "title": "Learning Dynamics in Continual Pre-Training for Large Language Models",
+    "num_pages": 24,
+    "abstract": "Continual Pre-Training (CPT) of LLMs aims to enhance\ntheirabilitiesinspecificdownstreamdomains(e.g. coding,\nContinual Pre-Training (CPT) is a popular and\nfinance,math)whilemitigatingthesubstantialcostsasso-\neffectivemethodforapplyingstrongfoundation\nciatedwithre-training(Chenetal.,2023a;C¸ag˘atayYıldız\nmodels to specific downstream tasks. In this\netal.,2024;Ibrahimetal.,2024).\nwork,weexplorethelearningdynamicsthrough-\nouttheCPTprocessforlargelanguagemodels. CPT primarily involves a trade-off between performance\nWespecificallyfocusonhowgeneralanddown- ongeneralanddownstreamdomains. Itiswidelyobserved\nstreamdomainperformanceevolvesateachtrain- thatimprovementsondownstreamtasksmaycomeatthe\ningstep,withperformancemeasuredbyvalida- expenseofdegradingperformanceongeneraldomaintasks,\ntionlosses. "
+  },
+  {
+    "filename": "Less is More_ Recursive Reasoning with Tiny Networks.pdf",
+    "title": "Less is More: Recursive Reasoning with Tiny Networks",
+    "num_pages": 12,
+    "abstract": "Hierarchical Reasoning Model (HRM) is a\nnovelapproachusingtwosmallneuralnet-\nworksrecursingatdifferentfrequencies.This\nbiologicallyinspiredmethodbeatsLargeLan-\nguagemodels(LLMs)onhardpuzzletasks\nsuchasSudoku,Maze,andARC-AGIwhile\ntrainedwithsmallmodels(27Mparameters)\nonsmalldata(∼1000examples).HRMholds\ngreatpromiseforsolvinghardproblemswith\nsmall networks, but it is not yet well un-\nderstood and may be suboptimal. We pro-\nposeTinyRecursiveModel(TRM),amuch\nsimpler recursive reasoning approach that\nachievessignificantlyhighergeneralization\nthanHRM,whileusingasingletinynetwork\nwithonly2layers. Withonly7Mparameters,\nTRMobtains45%test-accuracyonARC-AGI-\n1and8%onARC-AGI-2,higherthanmost\nLLMs(e.g.,DeepseekR1,o3-mini,Gemini2.5\nPro)withlessthan0.01%oftheparameters."
+  },
+  {
+    "filename": "Mixture-of-Recursions_ Learning Dynamic Recursive Depths for Adaptive Token-Level Computation.pdf",
+    "title": "Mixture-of-Recursions: Learning Dynamic Recursive",
+    "num_pages": 38,
+    "abstract": "Scaling language models unlocks impressive capabilities, but the accompanying computational\nand memory demands make both training and deployment expensive. Existing efficiency efforts typically\ntarget either parameter sharing or adaptive computation, leaving open the question of how to attain both\nsimultaneously. WeintroduceMixture-of-Recursions(MoR),aunifiedframeworkthatcombinesthetwoaxes\nofefficiencyinsideasingleRecursiveTransformer. MoRreusesasharedstackoflayersacrossrecursionsteps\ntoachieveparameterefficiency,whilelightweightroutersenableadaptivetoken-levelthinkingbydynamically\nassigning different recursion depths to individual tokens. This allows MoR to focus quadratic attention\ncomputation only among tokens still active at a given recursion depth, further improving memory access\neffi"
+  },
+  {
+    "filename": "NoisyRollout_ Reinforcing Visual Reasoning with Data Augmentation.pdf",
+    "title": "NoisyRollout: Reinforcing Visual Reasoning",
+    "num_pages": 35,
+    "abstract": "Recentadvancesinreinforcementlearning(RL)havestrengthenedthereasoning\ncapabilitiesofvision-languagemodels(VLMs). However,enhancingpolicyexplo-\nrationtobetterscaletest-timecomputeremainslargelyunderexplored. Inaddition,\nVLMscontinuetostrugglewithimperfectvisualperception,whichinturnaffects\nthesubsequentreasoningprocess. WeintroduceNoisyRollout, asimpleyetef-\nfectivedataaugmentationmethodthataddressestheseissuesbymixingtraining\ntrajectoriesfrombothcleanandmoderatelydistortedimages.Thisapproachinjects\nperceptualdiversity, encouragingbetterpolicyexplorationandleadingtomore\nrobustreasoning. Anoiseannealingschedulegraduallyreducesdistortionstrength,\naidingexplorationearlyintrainingwhileensuringlaterstability. Crucially,our\nmethodiseasy-to-adopt—requiringnoadditionaltrainingcostandnomodifi-\ncatio"
+  },
+  {
+    "filename": "On The Landscape of Spoken Language Models_ A Comprehensive Survey.pdf",
+    "title": "On The Landscape of Spoken Language Models:",
+    "num_pages": 40,
+    "abstract": "The field of spoken language processing is undergoing a shift from training custom-built,\ntask-specific models toward using and optimizing spoken language models (SLMs) which\nact as universal speech processing systems. This trend is similar to the progression toward\nuniversal language models that has taken place in the field of (text) natural language pro-\ncessing. SLMs include both “pure” language models of speech—models of the distribution\nof tokenized speech sequences—and models that combine speech encoders with text lan-\nguage models, often including both spoken and written input or output. Work in this area\nis very diverse, with a range of terminology and evaluation settings. This paper aims to\ncontribute an improved understanding of SLMs via a unifying literature survey of recent\nwor"
+  },
+  {
+    "filename": "One-Minute Video Generation with Test-Time Training.pdf",
+    "title": "One-Minute Video Generation with Test-Time Training",
+    "num_pages": 14,
+    "abstract": "ing by 34 Elo points in a human evaluation of 100 videos\nper method. Although promising, results still contain arti-\nTransformerstodaystillstruggletogenerateone-minute facts, likelyduetothelimitedcapabilityofthepre-trained\nvideosbecauseself-attentionlayersareinefficientforlong 5B model. The efficiency of our implementation can also\ncontext. Alternatives such as Mamba layers struggle with be improved. We have only experimented with one-minute\ncomplexmulti-scenestoriesbecausetheirhiddenstatesare videosduetoresourceconstraints,buttheapproachcanbe\nless expressive. We experiment with Test-Time Training extendedtolongervideosandmorecomplexstories.\n(TTT) layers, whose hidden states themselves can be neu- Sample videos, code and annotations are available at:\nral networks, therefore more expressive"
+  },
+  {
+    "filename": "OpenDriveVLA_ Towards End-to-end Autonomous Driving with Large Vision Language Action Model.pdf",
+    "title": "OpenDriveVLA: Towards End-to-end Autonomous",
+    "num_pages": 30,
+    "abstract": null
+  },
+  {
+    "filename": "Perception Encoder_ The best visual embeddings are not at the output of  the network.pdf",
+    "title": "Perception Encoder: The best visual embeddings",
+    "num_pages": 44,
+    "abstract": null
+  },
+  {
+    "filename": "Plan-and-Act_ Improving Planning of Agents for Long-Horizon Tasks.pdf",
+    "title": "PLAN-AND-ACT: Improving Planning of Agents for Long-Horizon Tasks",
+    "num_pages": 44,
+    "abstract": "Largelanguagemodels(LLMs)haveshownre- Environment\nmarkable advancements in enabling language\nagentstotacklesimpletasks. However,applying\nthemforcomplex,multi-step,long-horizontasks Action\nremains a challenge. Recent work have found\nPlanner Executor\nsuccess by separating high-level planning from Query LLM Generated LLM\nlow-levelexecution,whichenablesthemodelto Plan\neffectivelybalancehigh-levelplanningobjectives Exit\nandlow-levelexecutiondetails. However,gener-\natingaccurateplansremainsdifficultsinceLLMs\narenotinherentlytrainedforthistask. Figure"
+  },
+  {
+    "filename": "Process Reward Models That Think.pdf",
+    "title": "Process Reward Models That Think",
+    "num_pages": 30,
+    "abstract": "Step-by-stepverifiers—alsoknownasprocessrewardmodels(PRMs)—areakey\ningredient for test-time scaling, but training them requires expensive step-level\nsupervision. Thisworkaimstobuilddata-efficientPRMsasverbalizedstep-wise\nrewardmodelsthatverifyeverystepinthesolutionbygeneratingaverification\nchain-of-thought(CoT).WeproposeTHINKPRM,alongCoTverifierfine-tuned\nonordersofmagnitudefewerprocesslabelsthanthoserequiredbydiscriminative\nPRMs. OurapproachcapitalizesontheinherentreasoningabilitiesoflongCoT\nmodels,andoutperformsLLM-as-a-Judgeanddiscriminativeverifiers—usingonly\n1%oftheprocesslabelsinPRM800K—acrossseveralchallengingbenchmarks.\nSpecifically,THINKPRMbeatsthebaselinesonProcessBench,MATH-500,and\nAIME ’24 under best-of-N selection and reward-guided search. In an out-of-\ndomainevaluationoversub"
+  },
+  {
+    "filename": "Reasoning Models Can Be Effective Without Thinking.pdf",
+    "title": "Preprint. Underreview.",
+    "num_pages": 33,
+    "abstract": "RecentLLMshavesignificantlyimprovedreasoningcapabilities,primarily\nbyincludinganexplicit,lengthyThinkingprocessaspartofgeneration. In\nthispaper,wequestionwhetherthisexplicitthinkingisnecessary. Using\nthestate-of-the-artDeepSeek-R1-Distill-Qwen,wefindthatbypassingthe\nthinkingprocessviasimpleprompting,denotedasNoThinking,canbesur-\nprisinglyeffective. Whencontrollingforthenumberoftokens,NoThinking\noutperformsThinkingacrossadiversesetofsevenchallengingreasoning\ndatasets—includingmathematicalproblemsolving,formaltheoremprov-\ning,andcoding—especiallyinlow-budgetsettings,e.g.,5"
+  },
+  {
+    "filename": "Reinforcement Learning for Reasoning in Large Language Models with One Training Example.pdf",
+    "title": "Reinforcement Learning for Reasoning in Large",
+    "num_pages": 37,
+    "abstract": "We show that reinforcement learning with verifiable reward using one training\nexample(1-shotRLVR)iseffectiveinincentivizingthemathematicalreasoning\ncapabilitiesoflargelanguagemodels(LLMs). ApplyingRLVRtothebasemodel\nQwen2.5-Math-"
+  },
+  {
+    "filename": "Rethinking Graph Structure Learning in the Era of LLMs.pdf",
+    "title": "RETHINKING GRAPH STRUCTURE LEARNING IN THE ERA OF",
+    "num_pages": 32,
+    "abstract": null
+  },
+  {
+    "filename": "Rethinking Memory in LLM based Agents_ Representations, Operations, and Emerging Topics.pdf",
+    "title": "RethinkingMemoryinLLMbasedAgents:Representations,Operations,and",
+    "num_pages": 64,
+    "abstract": "Memoryisfundamentaltolargelanguagemodel(LLM)-basedagents,butexistingsurveysemphasizeapplication-leveluse\n(e.g.,personalizeddialogue),whileoverlookingtheatomicoperationsgoverningmemorydynamics.Thisworkcategorizesmemory\nintoparametric(implicitinmodelweights)andcontextual(explicitexternaldata,structured/unstructured)forms,anddefinessixcore\noperations:Consolidation,Updating,Indexing,Forgetting,Retrieval,andCondensation.Mappingthesedimensionsrevealsfourkey\nresearchtopics:long-term,long-context,parametricmodification,andmulti-sourcememory.Thetaxonomyprovidesastructured\nviewofmemory-relatedresearch,benchmarks,andtools,clarifyingfunctionalinteractionsinLLM-basedagentsandguidingfuture\nadvancements.Thedatasets,papers,andtoolsarepubliclyavailableathttps://github.com/Elvin-Yiming-Du/Survey_Memory_in_A"
+  },
+  {
+    "filename": "SFT Memorizes, RL Generalizes_ A Comparative Study of Foundation Model  Post-training.pdf",
+    "title": "SFT Memorizes, RL Generalizes:",
+    "num_pages": 21,
+    "abstract": null
+  },
+  {
+    "filename": "Seeing from Another Perspective_ Evaluating Multi-View Understanding in  MLLMs.pdf",
+    "title": "Seeing from Another Perspective:",
+    "num_pages": 28,
+    "abstract": "capacity to align information consistently across views.\nOurextensiveexperiments,benchmarkon27representative\nMLLMs including Gemini-2.0-Flash, Claude-3.7-Sonnet,\nMulti-viewunderstanding,theabilitytoreconcilevisualin-\nand GPT-4o against human evaluators reveals a substan-\nformation across diverse viewpoints for effective naviga-\ntial performance gap, indicating that current MLLMs re-\ntion,manipulation,and3Dscenecomprehension,isafun-\nmain far from human-level proficiency. Through in-depth\ndamentalchallengeinMulti-ModalLargeLanguageMod-\nanalysis, we show that MLLMs are particularly under-\nels(MLLMs)tobeusedasembodiedagents. Whilerecent\nperforming under two aspects: (1) cross-view correspon-\nMLLMshaveshownimpressiveadvancesinhigh-levelrea-\ndenceforpartiallyoccludedviewsand(2)establishingthe\nso"
+  },
+  {
+    "filename": "Stop Summation_ Min-Form Credit Assignment Is All Process Reward Model Needs for Reasoning.pdf",
+    "title": "Stop Summation: Min-Form Credit Assignment Is All",
+    "num_pages": 26,
+    "abstract": "Process reward models (PRMs) have proven effective for test-time scaling of\nLargeLanguageModels(LLMs)onchallengingreasoningtasks. However,reward\nhackingissueswithPRMslimittheirsuccessfulapplicationinreinforcementfine-\ntuning. Inthispaper,weidentifythemaincauseofPRM-inducedrewardhacking:\nthecanonicalsummation-formcreditassignmentinreinforcementlearning(RL),\nwhich defines the value as cumulative gamma-decayed future rewards, easily\ninducesLLMstohackstepswithhighrewards. Toaddressthis,weproposePURE:\nProcesssUpervisedReinforcementlEarning.ThekeyinnovationofPUREisamin-\nformcreditassignmentthatformulatesthevaluefunctionastheminimumoffuture\nrewards. Thismethodsignificantlyalleviatesrewardhackingbylimitingthevalue\nfunctionrangeanddistributingadvantagesmorereasonably. Throughextensive\nexperimentson"
+  },
+  {
+    "filename": "Synthetic Data Generation & Multi-Step RL for Reasoning & Tool Use.pdf",
+    "title": "Synthetic Data Generation & Multi-Step RL",
+    "num_pages": 33,
+    "abstract": "Reinforcement learning has been shown to improve the performance of\nlarge language models. However, traditional approaches like RLHF or\nRLAIFtreattheproblemassingle-step. Asfocusshiftstowardmorecom-\nplex reasoning and agentic tasks, language models must take multiple\nsteps of text generation, reasoning and environment interaction before\ngenerating a solution. We propose a synthetic data generation and RL\nmethodologytargetingmulti-stepoptimizationscenarios. Thisapproach,\ncalledStep-WiseReinforcementLearning(SWiRL),iterativelygenerates\nmulti-step reasoning and tool use data, and then learns from that data.\nItemploysasimplestep-wisedecompositionthatbreakseachmulti-step\ntrajectory into multiple sub-trajectories corresponding to each action by\nthe original model. It then applies synthetic data "
+  },
+  {
+    "filename": "T__ Re-thinking Temporal Search for Long-Form Video Understanding.pdf",
+    "title": "T*: Re-thinking Temporal Search for Long-Form Video Understanding",
+    "num_pages": 22,
+    "abstract": "Efficientlyunderstandinglong-formvideosremainsasig-\n60 nificantchallengeincomputervision. Inthiswork,were-\nvisittemporalsearchparadigmsforlong-formvideounder-\nstandingandaddressafundamentalissuepertainingtoall 55\nstate-of-the-art(SOTA)long-contextvision-languagemodels\n(VLMs). Ourcontributionsaretwofold: First,weframetem-\n50\nporalsearchasaLongVideoHaystackproblem–finding\naminimalsetofrelevantframes(e.g.,onetofive)fromtens\n45\nofthousandsbasedonspecificqueries. Uponthisformula-\ntion,weintroduceLV-HAYSTACK,thefirstdatasetwith480\nhoursofvideos,15,092human-annotatedinstancesforboth 40\ntrainingandevaluationaimingtoimprovetemporalsearch\nqualityandefficiency.ResultsonLV-HAYSTACKhighlighta\n0 50 100 150 200 250\nsignificantresearchgapintemporalsearchcapabilities,with NumberofFramesExtractedfromtheVide"
+  },
+  {
+    "filename": "ToolRL_ Reward is All Tool Learning Needs.pdf",
+    "title": "ToolRL: Reward is All Tool Learning Needs",
+    "num_pages": 19,
+    "abstract": "Current Large Language Models (LLMs) of-\ntenundergosupervisedfine-tuning(SFT)toac-\nquiretoolusecapabilities.However,SFTstrug-\nglestogeneralizetounfamiliarorcomplextool\nuse scenarios. Recent advancements in rein-\nforcementlearning(RL),particularlywithR1-\nlikemodels,havedemonstratedpromisingrea-\nsoningandgeneralizationabilities. Yet,reward\ndesignfortoolusepresentsuniquechallenges:\nmultipletoolsmaybeinvokedwithdiversepa-\nrameters, and coarse-grained reward signals,\nsuchasanswermatching,failtoofferthefine-\ngrainedfeedbackrequiredforeffectivelearning. Figure 1: SFT on distilled deep-thinking trajectories\nIn this work, we present the first comprehen- suffersfromoverthinkingandlimitedgeneralization.\nsivestudyonrewarddesignfortoolselection\nandapplicationtaskswithintheRLparadigm.\nWesystematicallyex"
+  },
+  {
+    "filename": "Training Large Language Models to Reason in a Continuous Latent Space.pdf",
+    "title": "Training Large Language Models to Reason in a",
+    "num_pages": 18,
+    "abstract": null
+  },
+  {
+    "filename": "ZeroSearch_ Incentivize the Search Capability of LLMs without Searching.pdf",
+    "title": "ZEROSEARCH: Incentivize the Search Capability",
+    "num_pages": 17,
+    "abstract": "Effectiveinformationsearchingisessentialforenhancingthereasoningandgener-\nationcapabilitiesoflargelanguagemodels(LLMs). Recentresearchhasexplored\nusingreinforcementlearning(RL)toimproveLLMs’searchcapabilitiesbyinter-\nactingwithlivesearchenginesinreal-worldenvironments.Whiletheseapproaches\nshowpromisingresults,theyfacetwomajorchallenges: (1)UncontrolledDoc-\nument Quality: The quality of documents returned by search engines is often\nunpredictable,introducingnoiseandinstabilityintothetrainingprocess. (2)Pro-\nhibitively High API Costs: RL training requires frequent rollouts, potentially\ninvolvinghundredsofthousandsofsearchrequests,whichincursubstantialAPIex-\npensesandseverelyconstrainscalability.Toaddressthesechallenges,weintroduce\nZEROSEARCH,anovelRLframeworkthatincentivizesthecapabilitiesofL"
+  }
+]

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>自律打卡</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      padding-bottom: 120rpx;
+    }
+    
+    .page { display: none; }
+    .page.active { display: block; }
+    
+    .header {
+      background: linear-gradient(180deg, #4CAF50 0%, #81C784 100%);
+      padding: 60rpx 30rpx 100rpx;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+    }
+    
+    .avatar {
+      width: 100rpx;
+      height: 100rpx;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50rpx;
+    }
+    
+    .user-detail {
+      margin-left: 20rpx;
+    }
+    
+    .nickname {
+      display: block;
+      font-size: 36rpx;
+      color: white;
+      font-weight: bold;
+    }
+    
+    .points {
+      font-size: 24rpx;
+      color: rgba(255,255,255,0.8);
+    }
+    
+    .stats-card {
+      display: flex;
+      background: white;
+      border-radius: 16rpx;
+      margin: -40rpx 30rpx 30rpx;
+      padding: 30rpx 20rpx;
+      box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+    }
+    
+    .stat-item {
+      flex: 1;
+      text-align: center;
+    }
+    
+    .stat-value {
+      display: block;
+      font-size: 36rpx;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    .stat-label {
+      font-size: 24rpx;
+      color: #999;
+    }
+    
+    .section {
+      padding: 30rpx;
+    }
+    
+    .section-title {
+      font-size: 32rpx;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 20rpx;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+      color: white;
+      border: none;
+      border-radius: 50rpx;
+      padding: 24rpx 40rpx;
+      font-size: 32rpx;
+      text-align: center;
+      font-weight: bold;
+      width: 100%;
+      cursor: pointer;
+    }
+    
+    .goal-card {
+      background: white;
+      border-radius: 16rpx;
+      padding: 30rpx;
+      margin-bottom: 20rpx;
+      box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+    }
+    
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16rpx;
+    }
+    
+    .goal-type {
+      font-size: 24rpx;
+      color: #4CAF50;
+      background: #e8f5e9;
+      padding: 4rpx 16rpx;
+      border-radius: 8rpx;
+    }
+    
+    .goal-status {
+      font-size: 24rpx;
+      padding: 4rpx 16rpx;
+      border-radius: 8rpx;
+    }
+    
+    .status-active { color: #4CAF50; background: #e8f5e9; }
+    .status-completed { color: #2196F3; background: #e3f2fd; }
+    .status-pending { color: #ff9800; background: #fff3e0; }
+    
+    .goal-title {
+      font-size: 32rpx;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 16rpx;
+    }
+    
+    .progress-text {
+      font-size: 24rpx;
+      color: #666;
+      margin-bottom: 8rpx;
+    }
+    
+    .progress-bar {
+      height: 12rpx;
+      background: #f0f0f0;
+      border-radius: 6rpx;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4CAF50 0%, #81C784 100%);
+      border-radius: 6rpx;
+    }
+    
+    .goal-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16rpx;
+    }
+    
+    .goal-amount { font-size: 24rpx; color: #ff9800; }
+    
+    .empty {
+      text-align: center;
+      padding: 80rpx 40rpx;
+      background: white;
+      border-radius: 16rpx;
+    }
+    
+    .empty-text { color: #999; font-size: 28rpx; }
+    
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      background: white;
+      border-top: 1rpx solid #eee;
+      padding: 20rpx 0;
+      padding-bottom: env(safe-area-inset-bottom);
+      z-index: 100;
+    }
+    
+    .tab-item {
+      flex: 1;
+      text-align: center;
+      color: #999;
+      font-size: 24rpx;
+      cursor: pointer;
+    }
+    
+    .tab-item.active { color: #4CAF50; }
+    .tab-icon { font-size: 40rpx; display: block; margin-bottom: 4rpx; }
+    
+    /* 登录页 */
+    .login-page { padding: 60rpx; background: linear-gradient(180deg, #4CAF50 0%, #81C784 100%); min-height: 100vh; }
+    .login-logo { text-align: center; margin-bottom: 60rpx; }
+    .login-title { font-size: 48rpx; color: white; font-weight: bold; margin-bottom: 16rpx; }
+    .login-slogan { font-size: 28rpx; color: rgba(255,255,255,0.8); }
+    .login-form { background: white; border-radius: 24rpx; padding: 40rpx; }
+    .input-field {
+      width: 100%;
+      padding: 24rpx;
+      border: 1rpx solid #eee;
+      border-radius: 12rpx;
+      font-size: 28rpx;
+      margin-bottom: 30rpx;
+    }
+    .code-wrap { display: flex; gap: 20rpx; }
+    .code-wrap .input-field { margin-bottom: 0; flex: 1; }
+    .code-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 12rpx;
+      padding: 0 30rpx;
+      font-size: 26rpx;
+      white-space: nowrap;
+    }
+    .code-btn:disabled { background: #ccc; }
+    .login-btn { margin-top: 40rpx; }
+    
+    /* 社区页 */
+    .post-card {
+      background: white;
+      border-radius: 16rpx;
+      padding: 30rpx;
+      margin-bottom: 20rpx;
+    }
+    .post-header { display: flex; align-items: center; margin-bottom: 20rpx; }
+    .post-avatar { width: 80rpx; height: 80rpx; border-radius: 50%; background: #eee; margin-right: 20rpx; }
+    .post-user { flex: 1; }
+    .post-name { font-size: 28rpx; font-weight: bold; color: #333; }
+    .post-time { font-size: 24rpx; color: #999; }
+    .post-content { font-size: 28rpx; color: #333; line-height: 1.6; margin-bottom: 20rpx; }
+    .post-images { display: flex; gap: 10rpx; flex-wrap: wrap; margin-bottom: 20rpx; }
+    .post-img { width: 200rpx; height: 200rpx; border-radius: 8rpx; background: #f5f5f5; }
+    .post-actions { display: flex; gap: 40rpx; border-top: 1rpx solid #f0f0f0; padding-top: 20rpx; }
+    .post-action { font-size: 26rpx; color: #999; cursor: pointer; }
+    .post-action.active { color: #4CAF50; }
+    
+    /* 个人中心 */
+    .profile-header { background: linear-gradient(180deg, #4CAF50 0%, #81C784 100%); padding: 60rpx 30rpx; }
+    .profile-info { display: flex; align-items: center; }
+    .profile-avatar { width: 120rpx; height: 120rpx; border-radius: 50%; background: white; border: 4rpx solid rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; font-size: 60rpx; }
+    .profile-name { margin-left: 24rpx; color: white; }
+    .profile-name .name { font-size: 36rpx; font-weight: bold; display: block; }
+    .profile-name .id { font-size: 24rpx; opacity: 0.8; }
+    .menu-group { background: white; border-radius: 16rpx; margin: 30rpx; overflow: hidden; }
+    .menu-item { display: flex; align-items: center; padding: 30rpx; border-bottom: 1rpx solid #f0f0f0; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-icon { font-size: 40rpx; margin-right: 20rpx; }
+    .menu-text { flex: 1; font-size: 30rpx; color: #333; }
+    .menu-arrow { color: #ccc; font-size: 32rpx; }
+    
+    /* 创建目标 */
+    .create-form { padding: 30rpx; }
+    .form-label { font-size: 28rpx; color: #333; margin-bottom: 16rpx; display: block; }
+    .form-group { margin-bottom: 30rpx; }
+    .type-grid { display: flex; flex-wrap: wrap; gap: 20rpx; }
+    .type-item { 
+      width: calc(25% - 15rpx); 
+      text-align: center; 
+      padding: 20rpx 10rpx; 
+      border: 1rpx solid #eee; 
+      border-radius: 12rpx;
+      font-size: 24rpx;
+      cursor: pointer;
+    }
+    .type-item.selected { border-color: #4CAF50; background: #e8f5e9; color: #4CAF50; }
+    .amount-options { display: flex; gap: 20rpx; }
+    .amount-item { flex: 1; text-align: center; padding: 30rpx; border: 1rpx solid #eee; border-radius: 12rpx; cursor: pointer; }
+    .amount-item.selected { border-color: #4CAF50; background: #e8f5e9; }
+    .amount-item .value { font-size: 36rpx; font-weight: bold; color: #333; }
+    .amount-item .label { font-size: 24rpx; color: #999; }
+    
+    @media (min-width: 768px) {
+      body { max-width: 414px; margin: 0 auto; }
+      .tab-bar { max-width: 414px; left: auto; right: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 登录页 -->
+  <div id="login" class="page login-page active">
+    <div class="login-logo">
+      <div class="login-title">自律挑战</div>
+      <div class="login-slogan">用承诺的力量，成就更好的自己</div>
+    </div>
+    <div class="login-form">
+      <input type="tel" class="input-field" placeholder="请输入手机号" maxlength="11" id="phone">
+      <div class="code-wrap">
+        <input type="tel" class="input-field" placeholder="请输入验证码" maxlength="6" id="code">
+        <button class="code-btn" onclick="sendCode()" id="codeBtn">获取验证码</button>
+      </div>
+      <button class="btn-primary login-btn" onclick="handleLogin()">登录</button>
+    </div>
+  </div>
+
+  <!-- 首页 -->
+  <div id="home" class="page">
+    <div class="header">
+      <div class="user-info">
+        <div class="avatar">👤</div>
+        <div class="user-detail">
+          <span class="nickname" onclick="showPage('profile')">用户123</span>
+          <span class="points">积分: 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <div class="stat-item">
+        <span class="stat-value">2</span>
+        <span class="stat-label">总目标</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">1</span>
+        <span class="stat-label">进行中</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">1</span>
+        <span class="stat-label">已完成</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">0</span>
+        <span class="stat-label">已失败</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <button class="btn-primary" onclick="showPage('create')">🎯 创建新目标</button>
+    </div>
+
+    <div class="section">
+      <div class="section-title">我的目标</div>
+      <div class="goal-card">
+        <div class="goal-header">
+          <span class="goal-type">阅读</span>
+          <span class="goal-status status-active">进行中</span>
+        </div>
+        <div class="goal-title">每天阅读30分钟</div>
+        <div class="progress-text">已打卡 15 / 30 天</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 50%"></div>
+        </div>
+        <div class="goal-footer">
+          <span class="goal-amount">挑战金: ¥99</span>
+        </div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-header">
+          <span class="goal-type">健身</span>
+          <span class="goal-status status-completed">已完成</span>
+        </div>
+        <div class="goal-title">每周健身3次</div>
+        <div class="progress-text">已打卡 12 / 12 周</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 100%"></div>
+        </div>
+        <div class="goal-footer">
+          <span class="goal-amount">挑战金: ¥199</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item active" onclick="showTab(this, 'home')">
+        <span class="tab-icon">🏠</span>首页
+      </div>
+      <div class="tab-item" onclick="showTab(this, 'community')">
+        <span class="tab-icon">💬</span>社区
+      </div>
+      <div class="tab-item" onclick="showTab(this, 'profile')">
+        <span class="tab-icon">👤</span>我的
+      </div>
+    </div>
+  </div>
+
+  <!-- 社区页 -->
+  <div id="community" class="page">
+    <div class="header" style="padding-bottom: 40rpx;">
+      <div class="section-title" style="color: white; margin: 0;">🏆 社区动态</div>
+    </div>
+    <div class="section">
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar">🏃</div>
+          <div class="post-user">
+            <div class="post-name">运动达人</div>
+            <div class="post-time">2小时前</div>
+          </div>
+        </div>
+        <div class="post-content">今天完成了21天早起挑战！感谢自律打卡App的陪伴，让我养成了早起的习惯。坚持就是胜利！💪</div>
+        <div class="post-actions">
+          <span class="post-action" onclick="like(this)">❤️ 赞 128</span>
+          <span class="post-action">💬 评论 32</span>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar">📚</div>
+          <div class="post-user">
+            <div class="post-name">阅读爱好者</div>
+            <div class="post-time">5小时前</div>
+          </div>
+        </div>
+        <div class="post-content">30天阅读挑战已完成！读完了3本书，感觉自己的知识储备丰富了很多。继续坚持！</div>
+        <div class="post-actions">
+          <span class="post-action" onclick="like(this)">❤️ 赞 256</span>
+          <span class="post-action">💬 评论 45</span>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar">💪</div>
+          <div class="post-user">
+            <div class="post-name">健身小白</div>
+            <div class="post-time">昨天</div>
+          </div>
+        </div>
+        <div class="post-content">坚持健身打卡第7天，瘦了2斤！感谢小伙伴们的鼓励，一起加油！</div>
+        <div class="post-actions">
+          <span class="post-action active" onclick="like(this)">❤️ 赞 89</span>
+          <span class="post-action">💬 评论 18</span>
+        </div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item" onclick="showTab(this, 'home')">
+        <span class="tab-icon">🏠</span>首页
+      </div>
+      <div class="tab-item active" onclick="showTab(this, 'community')">
+        <span class="tab-icon">💬</span>社区
+      </div>
+      <div class="tab-item" onclick="showTab(this, 'profile')">
+        <span class="tab-icon">👤</span>我的
+      </div>
+    </div>
+  </div>
+
+  <!-- 个人中心 -->
+  <div id="profile" class="page">
+    <div class="profile-header">
+      <div class="profile-info">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-name">
+          <span class="name">用户123</span>
+          <span class="id">ID: 10001</span>
+        </div>
+      </div>
+    </div>
+    <div class="stats-card">
+      <div class="stat-item">
+        <span class="stat-value">3</span>
+        <span class="stat-label">成就</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">28</span>
+        <span class="stat-label">打卡</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">15</span>
+        <span class="stat-label">连续天数</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">85%</span>
+        <span class="stat-label">成功率</span>
+      </div>
+    </div>
+    <div class="menu-group">
+      <div class="menu-item">
+        <span class="menu-icon">🎯</span>
+        <span class="menu-text">我的目标</span>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-icon">💰</span>
+        <span class="menu-text">我的钱包</span>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-icon">🏆</span>
+        <span class="menu-text">成就徽章</span>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-icon">👥</span>
+        <span class="menu-text">我的好友</span>
+        <span class="menu-arrow">›</span>
+      </div>
+    </div>
+    <div class="menu-group">
+      <div class="menu-item">
+        <span class="menu-icon">⚙️</span>
+        <span class="menu-text">设置</span>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-icon">❓</span>
+        <span class="menu-text">帮助与反馈</span>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-icon">ℹ️</span>
+        <span class="menu-text">关于我们</span>
+        <span class="menu-arrow">›</span>
+      </div>
+    </div>
+    <div style="padding: 30rpx;">
+      <button class="btn-primary" style="background: #ff4d4f;" onclick="handleLogout()">退出登录</button>
+    </div>
+    <div class="tab-bar">
+      <div class="tab-item" onclick="showTab(this, 'home')">
+        <span class="tab-icon">🏠</span>首页
+      </div>
+      <div class="tab-item" onclick="showTab(this, 'community')">
+        <span class="tab-icon">💬</span>社区
+      </div>
+      <div class="tab-item active" onclick="showTab(this, 'profile')">
+        <span class="tab-icon">👤</span>我的
+      </div>
+    </div>
+  </div>
+
+  <!-- 创建目标页 -->
+  <div id="create" class="page">
+    <div class="header" style="padding-bottom: 40rpx;">
+      <div class="section-title" style="color: white; margin: 0;" onclick="goBack()">← 创建目标</div>
+    </div>
+    <div class="create-form">
+      <div class="form-group">
+        <div class="form-label">目标类型</div>
+        <div class="type-grid">
+          <div class="type-item selected" onclick="selectType(this)">📚 阅读</div>
+          <div class="type-item" onclick="selectType(this)">💪 健身</div>
+          <div class="type-item" onclick="selectType(this)">📖 学习</div>
+          <div class="type-item" onclick="selectType(this)">🌙 早睡</div>
+          <div class="type-item" onclick="selectType(this)">🏃 运动</div>
+          <div class="type-item" onclick="selectType(this)">💻 编程</div>
+          <div class="type-item" onclick="selectType(this)">✍️ 写作</div>
+          <div class="type-item" onclick="selectType(this)">🎨 绘画</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="form-label">目标名称</div>
+        <input type="text" class="input-field" placeholder="例如：每天阅读30分钟">
+      </div>
+      <div class="form-group">
+        <div class="form-label">挑战周期</div>
+        <div class="type-grid">
+          <div class="type-item selected" onclick="selectPeriod(this, 7)">7天</div>
+          <div class="type-item" onclick="selectPeriod(this, 21)">21天</div>
+          <div class="type-item" onclick="selectPeriod(this, 30)">30天</div>
+          <div class="type-item" onclick="selectPeriod(this, 100)">100天</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="form-label">挑战金</div>
+        <div class="amount-options">
+          <div class="amount-item selected" onclick="selectAmount(this, 99)">
+            <div class="value">¥99</div>
+            <div class="label">体验版</div>
+          </div>
+          <div class="amount-item" onclick="selectAmount(this, 199)">
+            <div class="value">¥199</div>
+            <div class="label">标准版</div>
+          </div>
+          <div class="amount-item" onclick="selectAmount(this, 399)">
+            <div class="value">¥399</div>
+            <div class="label">挑战版</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="form-label">挑战说明（可选）</div>
+        <textarea class="input-field" style="height: 120rpx; resize: none;" placeholder="描述一下你的目标..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="submitGoal()">立即支付 ¥99</button>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 'login';
+    let countdown = 0;
+    let timer = null;
+    
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      currentPage = pageId;
+    }
+    
+    function showTab(el, pageId) {
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      showPage(pageId);
+    }
+    
+    function goBack() {
+      showPage('home');
+      document.querySelectorAll('.tab-item')[0].classList.add('active');
+    }
+    
+    function sendCode() {
+      const phone = document.getElementById('phone').value;
+      if (phone.length !== 11) {
+        alert('请输入正确的手机号');
+        return;
+      }
+      if (countdown > 0) return;
+      
+      countdown = 60;
+      const btn = document.getElementById('codeBtn');
+      btn.disabled = true;
+      
+      timer = setInterval(() => {
+        countdown--;
+        btn.textContent = countdown + 's';
+        if (countdown <= 0) {
+          clearInterval(timer);
+          btn.disabled = false;
+          btn.textContent = '获取验证码';
+        }
+      }, 1000);
+      
+      alert('验证码已发送：123456');
+    }
+    
+    function handleLogin() {
+      const phone = document.getElementById('phone').value;
+      const code = document.getElementById('code').value;
+      
+      if (phone.length !== 11) {
+        alert('请输入正确的手机号');
+        return;
+      }
+      if (code.length !== 6) {
+        alert('请输入6位验证码');
+        return;
+      }
+      
+      showPage('home');
+      document.querySelectorAll('.tab-item')[0].classList.add('active');
+    }
+    
+    function handleLogout() {
+      if (confirm('确定要退出登录吗？')) {
+        showPage('login');
+      }
+    }
+    
+    function like(el) {
+      el.classList.toggle('active');
+    }
+    
+    let selectedType = '阅读';
+    let selectedPeriod = 7;
+    let selectedAmount = 99;
+    
+    function selectType(el) {
+      document.querySelectorAll('.type-grid .type-item').forEach(t => t.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedType = el.textContent.trim();
+    }
+    
+    function selectPeriod(el, days) {
+      el.parentElement.querySelectorAll('.type-item').forEach(t => t.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedPeriod = days;
+    }
+    
+    function selectAmount(el, amount) {
+      el.parentElement.querySelectorAll('.amount-item').forEach(t => t.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedAmount = amount;
+    }
+    
+    function submitGoal() {
+      alert('创建成功！支付 ¥' + selectedAmount);
+      showPage('home');
+      document.querySelectorAll('.tab-item')[0].classList.add('active');
+    }
+  </script>
+</body>
+</html>

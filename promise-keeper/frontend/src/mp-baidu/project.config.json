@@ -1,0 +1,60 @@
+{
+  "miniprogramRoot": "dist/dev/mp-baidu/",
+  "projectname": "promise-keeper",
+  "description": "自律挑战 - 帮你完成目标的App",
+  "appid": "your_baidu_appid",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.310.0",
+  "condition": {
+    "search": {
+      "list": []
+    },
+    "conversation": {
+      "list": []
+    },
+    "miniprogram": {
+      "list": [
+        {
+          "name": "首页",
+          "pathName": "pages/index/index",
+          "query": ""
+        },
+        {
+          "name": "登录",
+          "pathName": "pages/login/login",
+          "query": ""
+        },
+        {
+          "name": "创建目标",
+          "pathName": "pages/create-goal/create-goal",
+          "query": ""
+        },
+        {
+          "name": "打卡",
+          "pathName": "pages/checkin/checkin",
+          "query": ""
+        },
+        {
+          "name": "社区",
+          "pathName": "pages/community/community",
+          "query": ""
+        },
+        {
+          "name": "个人中心",
+          "pathName": "pages/profile/profile",
+          "query": ""
+        }
+      ]
+    }
+  },
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}

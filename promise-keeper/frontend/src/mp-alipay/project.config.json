@@ -1,0 +1,9 @@
+{
+  "miniprogramRoot": "./",
+  "compileType": "miniapp",
+  "component2": true,
+  "enableAppxNg": true,
+  "axmlStrictCheck": false,
+  "pluginResolution": {},
+  "scripts": {}
+}

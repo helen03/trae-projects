@@ -1,0 +1,301 @@
+{
+  "name": "自律挑战",
+  "appid": "__UNI__PROMISEKEEPER",
+  "description": "自律挑战 - 用押金激励自己，让自律更有动力",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app",
+    "compilerVersion": 3,
+    "iconfont": {
+      "css": true
+    },
+    "splashscreen": {
+      "alwaysShowBeforeRender": true,
+      "waiting": true,
+      "autoclose": true,
+      "delay": 0,
+      "background": "#4CAF50",
+      "image": "static/splash.png"
+    },
+    "modules": {
+      "Camera": {},
+      "Gallery": {},
+      "Payment": {},
+      "Push": {},
+      "Share": {}
+    },
+    "distribute": {
+      "android": {
+        "packagename": "com.selfdiscipline.challenge",
+        "keystore": "",
+        "password": "",
+        "aliasname": "",
+        "schemes": "selfdiscipline",
+        "permissions": [
+          "<uses-permission android:name=\"android.permission.CHANGE_NETWORK_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+          "<uses-permission android:name=\"android.permission.CAMERA\"/>",
+          "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\"/>",
+          "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\"/>",
+          "<uses-permission android:name=\"android.permission.VIBRATE\"/>",
+          "<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>",
+          "<uses-permission android:name=\"android.permission.FLASHLIGHT\"/>",
+          "<uses-permission android:name=\"android.permission.RECEIVE_USER_PRESENT\"/>",
+          "<uses-permission android:name=\"android.permission.READ_PHONE_STATE\"/>",
+          "<uses-feature android:name=\"android.hardware.camera\"/>",
+          "<uses-feature android:name=\"android.hardware.camera.autofocus\"/>"
+        ],
+        "abiFilters": ["armeabi-v7a", "arm64-v8a"],
+        "minSdkVersion": 21,
+        "targetSdkVersion": 33,
+        "textureFormat": ["etc2"],
+        "vulkanEnabled": false
+      },
+      "ios": {
+        "appid": "com.selfdiscipline.challenge",
+        "dSYMs": false,
+        "idfa": false,
+        "capabilities": {
+          "entitlements": {
+            "com.apple.developer.associated-domains": []
+          }
+        },
+        "privacyDescription": {
+          "NSCameraUsageDescription": "用于拍摄打卡照片",
+          "NSPhotoLibraryUsageDescription": "用于保存和选择打卡照片",
+          "NSPhotoLibraryAddUsageDescription": "用于保存打卡照片到相册",
+          "NSLocationWhenInUseUsageDescription": "用于展示附近用户的打卡动态",
+          "NSUserNotificationsUsageDescription": "用于发送打卡提醒通知"
+        },
+        "urltypes": [
+          {
+            "urlschemes": ["selfdiscipline"]
+          }
+        ]
+      },
+      "sdkConfigs": {
+        "payment": {
+          "weixin": {
+            "appid": "wx_your_appid_here",
+            "UniversalLinks": ""
+          },
+          "alipay": {}
+        },
+        "push": {
+          "unipush": {}
+        },
+        "share": {
+          "weixin": {
+            "appid": "wx_your_appid_here",
+            "UniversalLinks": "",
+            "miniprogram": {
+              "appid": "wx_your_appid_here"
+            }
+          }
+        },
+        "oauth": {
+          "weixin": {
+            "appid": "wx_your_appid_here",
+            "UniversalLinks": ""
+          },
+          "apple": {}
+        }
+      },
+      "icons": {
+        "android": {
+          "hdpi": "static/icons/icon-72.png",
+          "xhdpi": "static/icons/icon-96.png",
+          "xxhdpi": "static/icons/icon-144.png",
+          "xxxhdpi": "static/icons/icon-192.png"
+        },
+        "ios": {
+          "appstore": "static/icons/icon-1024.png",
+          "ipad": {
+            "app": "static/icons/icon-152.png",
+            "app@2x": "static/icons/icon-167.png",
+            "notification": "static/icons/icon-20.png",
+            "notification@2x": "static/icons/icon-40.png",
+            "proapp@2x": "static/icons/icon-167.png",
+            "settings": "static/icons/icon-29.png",
+            "settings@2x": "static/icons/icon-58.png",
+            "spotlight": "static/icons/icon-40.png",
+            "spotlight@2x": "static/icons/icon-80.png"
+          },
+          "iphone": {
+            "app@2x": "static/icons/icon-120.png",
+            "app@3x": "static/icons/icon-180.png",
+            "notification@2x": "static/icons/icon-40.png",
+            "notification@3x": "static/icons/icon-60.png",
+            "settings@2x": "static/icons/icon-58.png",
+            "settings@3x": "static/icons/icon-87.png",
+            "spotlight@2x": "static/icons/icon-80.png",
+            "spotlight@3x": "static/icons/icon-120.png"
+          }
+        }
+      }
+    }
+  },
+  "quickapp": {
+    "icon": "static/icons/icon-192.png",
+    "package": "com.selfdiscipline.challenge",
+    "features": [
+      {
+        "name": "system.camera"
+      },
+      {
+        "name": "system.gallery"
+      },
+      {
+        "name": "service.alipay"
+      }
+    ]
+  },
+  "mp-weixin": {
+    "appid": "wx_your_appid_here",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true,
+      "postcss": true,
+      "uglifyFileName": false
+    },
+    "usingComponents": true,
+    "permission": {
+      "scope.userLocation": {
+        "desc": "用于展示附近用户的打卡动态"
+      },
+      "scope.camera": {
+        "desc": "用于拍摄打卡照片"
+      },
+      "scope.writePhotosAlbum": {
+        "desc": "用于保存打卡照片到相册"
+      }
+    },
+    "requiredPrivateInfos": [
+      "getLocation",
+      "chooseLocation",
+      "chooseImage",
+      "chooseVideo"
+    ],
+    "optimization": {
+      "subPackages": true
+    },
+    "plugins": {}
+  },
+  "mp-alipay": {
+    "appid": "2023your_appid_here",
+    "setting": {
+      "urlCheck": false,
+      "minified": true
+    },
+    "usingComponents": true,
+    "optimization": {
+      "subPackages": true
+    }
+  },
+  "mp-baidu": {
+    "appid": "your_baidu_appid",
+    "setting": {
+      "urlCheck": false,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "mp-toutiao": {
+    "appid": "your_toutiao_appid",
+    "setting": {
+      "urlCheck": false,
+      "minified": true
+    },
+    "usingComponents": true,
+    "optimization": {
+      "subPackages": true
+    }
+  },
+  "mp-qq": {
+    "appid": "your_qq_appid",
+    "setting": {
+      "urlCheck": false,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "mp-kuaishou": {
+    "appid": "your_kuaishou_appid",
+    "setting": {
+      "urlCheck": false,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "mp-jd": {
+    "appid": "your_jd_appid",
+    "setting": {
+      "urlCheck": false,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "自律挑战",
+    "template": "index.html",
+    "router": {
+      "mode": "hash",
+      "base": "/"
+    },
+    "optimization": {
+      "treeShaking": {
+        "enable": true
+      }
+    },
+    "devServer": {
+      "port": 5173,
+      "https": false,
+      "proxy": {
+        "/api": {
+          "target": "http://localhost:3000",
+          "changeOrigin": true,
+          "secure": false
+        }
+      }
+    },
+    "publicPath": "/",
+    "sdkConfigs": {
+      "maps": {}
+    },
+    "async": {
+      "timeout": 20000
+    },
+    "titleNView": false,
+    "pullToRefresh": {
+      "support": true,
+      "color": "#4CAF50",
+      "style": "circle",
+      "contentdown": {
+        "caption": "下拉刷新"
+      },
+      "contentover": {
+        "caption": "释放刷新"
+      },
+      "contentrefresh": {
+        "caption": "正在刷新..."
+      }
+    }
+  },
+  "vueVersion": "3",
+  "uniStatistics": {
+    "enable": false
+  },
+  "networkTimeout": {
+    "request": 20000,
+    "connectSocket": 20000,
+    "uploadFile": 60000,
+    "downloadFile": 60000
+  },
+  "debug": false
+}

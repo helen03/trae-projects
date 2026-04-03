@@ -1,0 +1,379 @@
+[
+  {
+    "id": 1,
+    "filename": "100 Days After DeepSeek-R1_ A Survey on Replication Studies and More  Directions for Reasoning Language Models.pdf",
+    "title": "100 D AYS AFTER DEEPSEEK-R1:",
+    "abstract": "The recent development of reasoning language models (RLMs) represents a novel\nevolution in large language models. In particular, the recent release of DeepSeek-\nR1 has generated widespread social impact and sparked enthusiasm in the research\ncommunity for exploring the explicit reasoning paradigm of language models.\nHowever, the implementation details of the released models have not been fully\nopen-sourced by DeepSeek, including DeepSeek-R1-Zero, DeepSeek-R1, and the\ndistilled small models. As a result, many replication studies have emerged aiming\nto reproduce the strong performance achieved by DeepSeek-R1, reaching compa-\nrable performance through similar training procedures and fully open-source data\nresources. These works have investigated feasible strategies for supervised fine-\ntuning",
+    "methods": [],
+    "text_length": 36430
+  },
+  {
+    "id": 2,
+    "filename": "2504.13958v1.pdf",
+    "title": "ToolRL: Reward is All Tool Learning Needs",
+    "abstract": "Current Large Language Models (LLMs) of-\nten undergo supervised fine-tuning (SFT) to ac-\nquire tool use capabilities. However, SFT strug-\ngles to generalize to unfamiliar or complex tool\nuse scenarios. Recent advancements in rein-\nforcement learning (RL), particularly with R1-\nlike models, have demonstrated promising rea-\nsoning and generalization abilities. Yet, reward\ndesign for tool use presents unique challenges:\nmultiple tools may be invoked with diverse pa-\nrameters, and coarse-grained reward signals,\nsuch as answer matching, fail to offer the fine-\ngrained feedback required for effective learning.\nIn this work, we present the first comprehen-\nsive study on reward design for tool selection\nand application tasks within the RL paradigm.\nWe systematically explore a wide range of re-\nwar",
+    "methods": [],
+    "text_length": 42454
+  },
+  {
+    "id": 3,
+    "filename": "A Comprehensive Survey in LLM(-Agent) Full Stack Safety_ Data, Training  and Deployment.pdf",
+    "title": "A Comprehensive Survey in LLM(-Agent) Full",
+    "abstract": "—The remarkable success of Large Language Models (LLMs) has illuminated a promising pathway toward achieving Artificial\nGeneral Intelligence for both academic and industrial communities, owing to their unprecedented performance across various\napplications. As LLMs continue to gain prominence in both research and commercial domains, their security and safety implications\nhave become a growing concern, not only for researchers and corporations but also for all nations. Currently, existing surveys on LLM\nsafety primarily focus on specific stages of the LLM lifecycle, e.g., deployment phase or fine-tuning phase, lacking a comprehensive\nunderstanding of the entire “lifechain” of LLMs. To address this gap, this paper introduces, for the first time, the concept of “full-stack”\nsafety to systemati",
+    "methods": [],
+    "text_length": 56758
+  },
+  {
+    "id": 4,
+    "filename": "A Comprehensive Survey of Continual Learning_ Theory, Method and_  Application.pdf",
+    "title": "JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2015 1",
+    "abstract": "—To cope with real-world dynamics, an intelligent system needs to incrementally acquire, update, accumulate, and exploit\nknowledge throughout its lifetime. This ability, known as continual learning, provides a foundation for AI systems to develop themselves\nadaptively. In a general sense, continual learning is explicitly limited by catastrophic forgetting, where learning a new task usually\nresults in a dramatic performance degradation of the old tasks. Beyond this, increasingly numerous advances have emerged in recent\nyears that largely extend the understanding and application of continual learning. The growing and widespread interest in this direction\ndemonstrates its realistic significance as well as complexity. In this work, we present a comprehensive survey of continual learning,\nseeki",
+    "methods": [],
+    "text_length": 57300
+  },
+  {
+    "id": 5,
+    "filename": "A Minimalist Approach to LLM Reasoning_ from Rejection Sampling to  Reinforce.pdf",
+    "title": "Sampling to Reinforce",
+    "abstract": "Reinforcement learning (RL) has become a prevailing approach for fine-tuning large language models\n(LLMs) on complex reasoning tasks. Among recent methods, GRPO stands out for its empirical success\nin training models such as DeepSeek-R1, yet the sources of its effectiveness remain poorly understood. In\nthis work, we revisit GRPO from a reinforce-like algorithm perspective and analyze its core components.\nSurprisingly, we find that a simple rejection sampling baseline, RAFT, which trains only on positively\nrewarded samples, yields competitive performance than GRPO and PPO. Our ablation studies reveal\nthat GRPO’s main advantage arises from discarding prompts with entirely incorrect responses, rather\nthan from its reward normalization. Motivated by this insight, we propose Reinforce-Rej , a m",
+    "methods": [],
+    "text_length": 31994
+  },
+  {
+    "id": 6,
+    "filename": "A Survey of Frontiers in LLM Reasoning_ Inference Scaling, Learning to Reason, and Agentic Systems.pdf",
+    "title": "A Survey of Frontiers in LLM Reasoning: Inference Scaling,",
+    "abstract": "Reasoning is a fundamental cognitive process that enables logical inference, problem-solving,\nand decision-making. With the rapid advancement of large language models (LLMs), rea-\nsoning has emerged as a key capability that distinguishes advanced AI systems from con-\nventional models that empower chatbots. In this survey, we categorize existing methods\nalong two orthogonal dimensions: (1) Regimes, which define the stage at which reasoning\nis achieved (either at inference time or through dedicated training); and (2) Architectures ,\nwhich determine the components involved in the reasoning process, distinguishing between\nstandalone LLMs and agentic compound systems that incorporate external tools, and multi-\nagent collaborations. Within each dimension, we analyze two key perspectives: (1) Inp",
+    "methods": [],
+    "text_length": 36322
+  },
+  {
+    "id": 7,
+    "filename": "A Survey of Personalization_ From RAG to Agent.pdf",
+    "title": "A Survey of Personalization: From RAG to Agent",
+    "abstract": "ing with credit is permitted. To copy otherwise, or republish, to post on\nservers or to redistribute to lists, requires prior specific permission and/or a fee. Request permissions from permissions@acm.org.\n©2018 Copyright held by the owner/author(s). Publication rights licensed to ACM.\nManuscript submitted to ACM\n1arXiv:2504.10147v1  [cs.IR]  14 Apr 2025Conference acronym ’XX, June 03–05, 2018, Woodstock, NY X. Li and P. Jia, et al.\nACM Reference Format:\nXiaopeng Li∗, Pengyue Jia∗, Derong Xu, Yi Wen, Yingyi Zhang, Wenlin Zhang, Wanyu Wang, Yichao Wang, Zhaocheng Du, Xiangyang\nLi, Yong Liu, Huifeng Guo, Ruiming Tang†, and Xiangyu Zhao†. 2018. A Survey of Personalization: From RAG to Agent. In Proceedings\nof Make sure to enter the correct conference title from your rights confirmation emai (",
+    "methods": [],
+    "text_length": 35075
+  },
+  {
+    "id": 8,
+    "filename": "A Survey on Test-Time Scaling in Large Language Models_ What, How,  Where, and How Well_.pdf",
+    "title": "A Survey on Test-Time Scaling in Large Language Models:",
+    "abstract": "As enthusiasm for scaling computation (data and parameters) in the pretraining era gradually diminished,\ntest-time scaling ( TTS)—also referred to as “test-time computing”—has emerged as a prominent research\nfocus. Recent studies demonstrate that TTS can further elicit the problem-solving capabilities of large\nlanguage models (LLMs), enabling significant breakthroughs not only in specialized reasoning tasks, such\nas mathematics and coding, but also in general tasks like open-ended Q&A. However, despite the explosion\nof recent efforts in this area, there remains an urgent need for a comprehensive survey offering systemic\nunderstanding. To fill this gap, we propose a unified, hierarchical framework structured along four core\ndimensions of TTSresearch: what to scale ,how to scale ,where to sc",
+    "methods": [],
+    "text_length": 52064
+  },
+  {
+    "id": 9,
+    "filename": "Agentic Large Language Models, a survey.pdf",
+    "title": "Agentic Large Language Models, a survey",
+    "abstract": "1\nContents 1",
+    "methods": [],
+    "text_length": 36427
+  },
+  {
+    "id": 10,
+    "filename": "Back to Basics_ Let Denoising Generative Models Denoise.pdf",
+    "title": "Back to Basics: Let Denoising Generative Models Denoise",
+    "abstract": "Today’s denoising diffusion models do not “denoise” in the\nclassical sense,i.e., they do not directly predict clean im-\nages. Rather, the neural networks predict noise or a noised\nquantity. In this paper, we suggest that predicting clean\ndata and predicting noised quantities are fundamentally\ndifferent. According to the manifold assumption, natural\ndata should lie on a low-dimensional manifold, whereas\nnoised quantities do not. With this assumption, we ad-\nvocate for models that directly predict clean data, which\nallows apparently under-capacity networks to operate ef-\nfectively in very high-dimensional spaces. We show that\nsimple, large-patch Transformers on pixels can be strong\ngenerative models: using no tokenizer, no pre-training, and\nno extra loss. Our approach is conceptually nothing",
+    "methods": [],
+    "text_length": 46926
+  },
+  {
+    "id": 11,
+    "filename": "Beyond the 80_20 Rule_ High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning.pdf",
+    "title": "First version: June 2, 2025; last revised: November 13, 2025.",
+    "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) has emerged as a powerful\napproach to enhancing the reasoning capabilities of Large Language Models (LLMs),\nwhile its mechanisms are not yet well understood. In this work, we undertake a pio-\nneering exploration of RLVR through the novel perspective of token entropy patterns,\ncomprehensively analyzing how different tokens influence reasoning performance. By\nexamining token entropy patterns in Chain-of-Thought (CoT) reasoning, we observe\nthat only a small fraction of tokens exhibit high entropy, and these tokens act as critical\nforksthat steer the model toward diverse reasoning pathways. Furthermore, studying\nhow entropy patterns evolve during RLVR training reveals that RLVR largely adheres\nto the base model’s entropy patterns, primarily",
+    "methods": [],
+    "text_length": 32103
+  },
+  {
+    "id": 12,
+    "filename": "Combinatorial Optimization for All_ Using LLMs to Aid Non-Experts in Improving Optimization Algorithms.pdf",
+    "title": "COMBINATORIAL OPTIMIZATION FOR ALL:",
+    "abstract": "Large Language Models (LLMs) have shown notable potential in code generation for optimization\nalgorithms, unlocking exciting new opportunities. This paper examines how LLMs, rather than\ncreating algorithms from scratch, can improve existing ones without the need for specialized ex-\npertise. To explore this potential, we selected 10 baseline optimization algorithms from various\ndomains (metaheuristics, reinforcement learning, deterministic, and exact methods) to solve the\nclassic Travelling Salesman Problem. The results show that our simple methodology often results\nin LLM-generated algorithm variants that improve over the baseline algorithms in terms of solution\nquality, reduction in computational time, and simplification of code complexity, all without requiring\nspecialized optimization k",
+    "methods": [],
+    "text_length": 34634
+  },
+  {
+    "id": 13,
+    "filename": "Command A_ An Enterprise-Ready Large Language Model.pdf",
+    "title": "An Enterprise-Ready Large Language Model",
+    "abstract": "In this report we describe the development of Command A, a powerful large language model purpose-built to\nexcel at real-world enterprise use cases. Command A is an agent-optimised and multilingual-capable model,\nwith support for 23 languages of global business, and a novel hybrid architecture balancing efficiency with top\nof the range performance. It offers best-in-class Retrieval Augmented Generation (RAG) capabilities with\ngrounding and tool use to automate sophisticated business processes. These abilities are achieved through\na decentralised training approach, including self-refinement algorithms and model merging techniques. We\nalso include results for Command R7B which shares capability and architectural similarities to Command A.\nWeights for both models have been released for researc",
+    "methods": [],
+    "text_length": 38095
+  },
+  {
+    "id": 14,
+    "filename": "Continuous Thought Machines.pdf",
+    "title": "Continuous Thought Machines",
+    "abstract": "Biological brains demonstrate complex neural activity, where neural dynamics\nare critical to how brains process information. Most artificial neural networks\nignore the complexity of individual neurons . We challenge that paradigm. By\nincorporating neuron-level processing and synchronization, we reintroduce neural\ntiming as a foundational element. We present the Continuous Thought Machine\n(CTM), a model designed to leverage neural dynamics as its core representation.\nThe CTM has two innovations: (1)neuron-level temporal processing, where\neach neuron uses unique weight parameters to process incoming histories; and\n(2)neural synchronization as a latent representation. The CTM aims to strike\na balance between neuron abstractions and biological realism. It operates at a\nlevel of abstraction tha",
+    "methods": [
+      "the Continuous Thought Machine\n(CTM), a model designed to leverage neural dynamics as its core representation"
+    ],
+    "text_length": 33920
+  },
+  {
+    "id": 15,
+    "filename": "Difference-in-Differences Designs_ A Practitioner's Guide.pdf",
+    "title": "Andrew Baker∗Brantly Callaway†Scott Cunningham‡",
+    "abstract": "Difference-in-differences (DiD) is arguably the most popular quasi-experimental research\ndesign. Its canonical form, with two groups and two periods, is well-understood. However,\nempirical practices can be ad hoc when researchers go beyond that simple case. This article\nprovides an organizing framework for discussing different types of DiD designs and their\nassociated DiD estimators. It discusses covariates, weights, handling multiple periods, and\nstaggered treatments. The organizational framework, however, applies to other extensions of\nDiD methods as well.",
+    "methods": [],
+    "text_length": 31387
+  },
+  {
+    "id": 16,
+    "filename": "Diffusion Transformers with Representation Autoencoders.pdf",
+    "title": "DIFFUSIONTRANSFORMERS",
+    "abstract": "Latent generative modeling, where a pretrained autoencoder maps pixels into a la-\ntent space for the diffusion process, has become the standard strategy for Diffusion\nTransformers (DiT); however, the autoencoder component has barely evolved.\nMost DiTs continue to rely on the original V AE encoder, which introduces several\nlimitations: outdated backbones that compromise architectural simplicity, low-\ndimensional latent spaces that restrict information capacity, and weak represen-\ntations that result from purely reconstruction-based training and ultimately limit\ngenerative quality. In this work, we explore replacing the V AE with pretrained\nrepresentation encoders (e.g., DINO, SigLIP, MAE) paired with trained decoders,\nforming what we term Representation Autoencoders (RAEs). These models pro",
+    "methods": [],
+    "text_length": 40781
+  },
+  {
+    "id": 17,
+    "filename": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model_.pdf",
+    "title": "Does Reinforcement Learning Really Incentivize Reasoning",
+    "abstract": "",
+    "methods": [],
+    "text_length": 39019
+  },
+  {
+    "id": 18,
+    "filename": "Frame Context Packing and Drift Prevention in Next-Frame-Prediction Video Diffusion Models.pdf",
+    "title": "Frame Context Packing and Drift Prevention in",
+    "abstract": "We present a neural network structure, FramePack, to train next-frame (or next-\nframe-section) prediction models for video generation. FramePack compresses\ninput frame contexts with frame-wise importance so that more frames can be en-\ncoded within a fixed context length, with more important frames having longer\ncontexts. The frame importance can be measured using time proximity, feature\nsimilarity, or hybrid metrics. The packing method allows for inference with thou-\nsands of frames and training with relatively large batch sizes. We also present drift\nprevention methods to address observation bias (error accumulation), including\nearly-established endpoints, adjusted sampling orders, and discrete history repre-\nsentation. Ablation studies validate the effectiveness of the anti-drifting meth",
+    "methods": [
+      "a neural network structure, FramePack, to train next-frame (or next-\nframe-section) prediction models for video generation"
+    ],
+    "text_length": 42210
+  },
+  {
+    "id": 19,
+    "filename": "Inference-Time Scaling for Generalist Reward Modeling.pdf",
+    "title": "Preprint. Under review.",
+    "abstract": "Reinforcement learning (RL) has been widely adopted in post-training for\nlarge language models (LLMs) at scale. Recently, the incentivization of\nreasoning capabilities in LLMs from RL indicates thatproper learning meth-\nods could enable effective inference-time scalability. A key challenge of RL is\nto obtain accurate reward signals for LLMs in various domains beyond\nverifiable questions or artificial rules. In this work, we investigate how to\nimprove reward modeling (RM) with more inference compute for general\nqueries, i.e. theinference-time scalability of generalist RM. For the RM\napproach, we adopt pointwise generative reward modeling (GRM) to en-\nable flexibility for different input types and the potential for inference-time\nscaling. For the learning method, we proposeSelf-Principled Cr",
+    "methods": [],
+    "text_length": 39191
+  },
+  {
+    "id": 20,
+    "filename": "Intrinsic Credit Assignment for Long Horizon Interaction.pdf",
+    "title": "Intrinsic Credit Assignment for Long Horizon Interaction",
+    "abstract": "How can we train agents to navigate uncertainty\nover long horizons? In this work, we pro-\npose ∆Belief-RL , which leverages a language\nmodel’s own intrinsic beliefs to reward interme-\ndiate progress. Our method utilizes the change\nin the probability an agent assigns to the target\nsolution for credit assignment. By training on\nsynthetic interaction data, ∆Belief-RL teaches\ninformation-seeking capabilities that consistently\noutperform purely outcome-based rewards for\nRL, with improvements generalizing to out-of-\ndistribution applications ranging from customer\nservice to personalization. Notably, the perfor-\nmance continues to improve as we scale test-time\ninteractions beyond the training horizon, with\ninteraction-efficiency increasing even on Pass@k\nmetrics. Overall, our work introduces a sc",
+    "methods": [
+      "a dense reward\nsignal, ∆Belief Reward, based on agent intrinsic belief updates\nin long horizon tasks",
+      "utilizes the change\nin the probability an agent assigns to the target\nsolution for credit assignment"
+    ],
+    "text_length": 46717
+  },
+  {
+    "id": 21,
+    "filename": "It's All Connected_ A Journey Through Test-Time Memorization,  Attentional Bias, Retention, and Online Optimization.pdf",
+    "title": "It’s All Connected: A Journey Through Test-Time Memorization,",
+    "abstract": "Designing efficient and effective architectural backbones has been in the core of research efforts to enhance the\ncapability of foundation models. Inspired by the human cognitive phenomenon of attentional bias—the natural tendency to\nprioritize certain events or stimuli—we reconceptualize neural architectures, including Transformers, Titans, and modern\nlinear recurrent neural networks as associative memory modules that learn a mapping of keys and values using an internal\nobjective, referred to as attentional bias . Surprisingly, we observed that most existing sequence models leverage either\n(1) dot-product similarity, or (2) ℓ2regression objectives as their attentional bias. Going beyond these objectives, we\npresent a set of alternative attentional bias configurations along with their effe",
+    "methods": [
+      "three novel\nsequence models— Moneta ,Yaad , and Memora —that go beyond the power of existing linear RNNs while maintaining a\nfast parallelizable training process"
+    ],
+    "text_length": 39377
+  },
+  {
+    "id": 22,
+    "filename": "LLMs are Greedy Agents_ Effects of RL Fine-tuning on Decision-Making  Abilities.pdf",
+    "title": "LLMs are Greedy Agents: Effects of RL",
+    "abstract": "",
+    "methods": [
+      "mitigation of these shortcomings by fine-tuning via\nReinforcement Learning (RL) on self-generated CoT rationales"
+    ],
+    "text_length": 34171
+  },
+  {
+    "id": 23,
+    "filename": "Learning Dynamics in Continual Pre-Training for Large Language Models.pdf",
+    "title": "Xingjin Wang1 2Howe Tissue \u0000Lu Wang3Linjing Li1 2Daniel Dajun Zeng1 2",
+    "abstract": "Continual Pre-Training (CPT) is a popular and\neffective method for applying strong foundation\nmodels to specific downstream tasks. In this\nwork, we explore the learning dynamics through-\nout the CPT process for large language models.\nWe specifically focus on how general and down-\nstream domain performance evolves at each train-\ning step, with performance measured by valida-\ntion losses. We observe that the CPT loss curve\nfundamentally characterizes a transition from an\ninitial pre-training trajectory to a new, domain-\nspecific one, conceptualized as a shift between\ntwo hidden loss curves. This transition can be\ndescribed by decoupling the effects of distribu-\ntion shift and learning rate annealing. We derive\na CPT scaling law that combines these two fac-\ntors, enabling the prediction of lo",
+    "methods": [],
+    "text_length": 46353
+  },
+  {
+    "id": 24,
+    "filename": "Less is More_ Recursive Reasoning with Tiny Networks.pdf",
+    "title": "Less is More: Recursive Reasoning with Tiny Networks",
+    "abstract": "Hierarchical Reasoning Model (HRM) is a\nnovel approach using two small neural net-\nworks recursing at different frequencies. This\nbiologically inspired method beats Large Lan-\nguage models (LLMs) on hard puzzle tasks\nsuch as Sudoku, Maze, and ARC-AGI while\ntrained with small models (27M parameters)\non small data ( ∼1000 examples). HRM holds\ngreat promise for solving hard problems with\nsmall networks, but it is not yet well un-\nderstood and may be suboptimal. We pro-\npose Tiny Recursive Model (TRM), a much\nsimpler recursive reasoning approach that\nachieves significantly higher generalization\nthan HRM, while using a single tiny network\nwith only 2 layers. With only 7M parameters,\nTRM obtains 45% test-accuracy on ARC-AGI-",
+    "methods": [],
+    "text_length": 40979
+  },
+  {
+    "id": 25,
+    "filename": "Mixture-of-Recursions_ Learning Dynamic Recursive Depths for Adaptive Token-Level Computation.pdf",
+    "title": "Mixture-of-Recursions: Learning Dynamic Recursive",
+    "abstract": ":Scaling language models unlocks impressive capabilities, but the accompanying computational\nand memory demands make both training and deployment expensive. Existing efficiency efforts typically\ntarget either parameter sharing or adaptive computation, leaving open the question of how to attain both\nsimultaneously. We introduceMixture-of-Recursions(MoR), a unified framework that combines the two axes\nof efficiency inside a single Recursive Transformer. MoR reuses a shared stack of layers across recursion steps\nto achieve parameter efficiency, while lightweight routers enable adaptive token-level thinking by dynamically\nassigning different recursion depths to individual tokens. This allows MoR to focus quadratic attention\ncomputation only among tokens still active at a given recursion depth,",
+    "methods": [],
+    "text_length": 43379
+  },
+  {
+    "id": 26,
+    "filename": "NoisyRollout_ Reinforcing Visual Reasoning with Data Augmentation.pdf",
+    "title": "NoisyRollout: Reinforcing Visual Reasoning",
+    "abstract": "Recent advances in reinforcement learning (RL) have strengthened the reasoning\ncapabilities of vision-language models (VLMs). However, enhancing policy explo-\nration to better scale test-time compute remains largely underexplored. In addition,\nVLMs continue to struggle with imperfect visual perception, which in turn affects\nthe subsequent reasoning process. We introduce NoisyRollout , a simple yet ef-\nfective data augmentation method that addresses these issues by mixing training\ntrajectories from both clean and moderately distorted images. This approach injects\nperceptual diversity, encouraging better policy exploration and leading to more\nrobust reasoning. A noise annealing schedule gradually reduces distortion strength,\naiding exploration early in training while ensuring later stability",
+    "methods": [
+      "NoisyRollout , a simple yet ef-\nfective data augmentation method that addresses these issues by mixing training\ntrajectories from both clean and moderately distorted images"
+    ],
+    "text_length": 37460
+  },
+  {
+    "id": 27,
+    "filename": "On The Landscape of Spoken Language Models_ A Comprehensive Survey.pdf",
+    "title": "On The Landscape of Spoken Language Models:",
+    "abstract": "The field of spoken language processing is undergoing a shift from training custom-built,\ntask-specific models toward using and optimizing spoken language models (SLMs) which\nact as universal speech processing systems. This trend is similar to the progression toward\nuniversal language models that has taken place in the field of (text) natural language pro-\ncessing. SLMs include both “pure” language models of speech—models of the distribution\nof tokenized speech sequences—and models that combine speech encoders with text lan-\nguage models, often including both spoken and written input or output. Work in this area\nis very diverse, with a range of terminology and evaluation settings. This paper aims to\ncontribute an improved understanding of SLMs via a unifying literature survey of recent\nwor",
+    "methods": [],
+    "text_length": 35968
+  },
+  {
+    "id": 28,
+    "filename": "One-Minute Video Generation with Test-Time Training.pdf",
+    "title": "One-Minute Video Generation with Test-Time Training",
+    "abstract": "Transformers today still struggle to generate one-minute\nvideos because self-attention layers are inefficient for long\ncontext. Alternatives such as Mamba layers struggle with\ncomplex multi-scene stories because their hidden states are\nless expressive. We experiment with Test-Time Training\n(TTT) layers, whose hidden states themselves can be neu-\nral networks, therefore more expressive. Adding TTT lay-\ners into a pre-trained Transformer enables it to generate\none-minute videos from text storyboards. For proof of con-\ncept, we curate a dataset based on Tom and Jerry cartoons.\nCompared to baselines such as Mamba 2, Gated DeltaNet,\nand sliding-window attention layers, TTT layers generate\nmuch more coherent videos that tell complex stories, lead-\n*Joint first authors.†Joint second authors.\nAcce",
+    "methods": [],
+    "text_length": 40791
+  },
+  {
+    "id": 29,
+    "filename": "OpenDriveVLA_ Towards End-to-end Autonomous Driving with Large Vision Language Action Model.pdf",
+    "title": "OpenDriveVLA: Towards End-to-end Autonomous",
+    "abstract": "—We present OpenDriveVLA, a Vision-\nLanguage Action (VLA) model designed for end-to-\nend autonomous driving, built upon open-source large\nlanguage models. OpenDriveVLA generates spatially-\ngrounded driving actions by leveraging multimodal\ninputs, including both 2D and 3D instance-aware\nvisual representations, ego vehicle states, and language\ncommands. To bridge the modality gap between driv-\ning visual representations and language embeddings,\nwe introduce a hierarchical vision-language alignment\nprocess, projecting both 2D and 3D structured visual\ntokens into a unified semantic space. Furthermore,\n†Corresponding author:xingcheng.zhou@tum.dewe incorporate structured agent–environment–ego in-\nteraction modeling into the autoregressive decoding\nprocess, enabling the model to capture fine-grai",
+    "methods": [
+      "OpenDriveVLA, a Vision-\nLanguage Action (VLA) model designed for end-to-\nend autonomous driving, built upon open-source large\nlanguage models"
+    ],
+    "text_length": 32944
+  },
+  {
+    "id": 30,
+    "filename": "Perception Encoder_ The best visual embeddings are not at the output of  the network.pdf",
+    "title": "Perception Encoder: The best visual embeddings",
+    "abstract": "",
+    "methods": [
+      "Perception Encoder (PE), a state-of-the-art vision encoder for image and video under-\nstanding trained via simple vision-language learning"
+    ],
+    "text_length": 47294
+  },
+  {
+    "id": 31,
+    "filename": "Plan-and-Act_ Improving Planning of Agents for Long-Horizon Tasks.pdf",
+    "title": "PLAN-AND -ACT: Improving Planning of Agents for Long-Horizon Tasks",
+    "abstract": "Large language models (LLMs) have shown re-\nmarkable advancements in enabling language\nagents to tackle simple tasks. However, applying\nthem for complex, multi-step, long-horizon tasks\nremains a challenge. Recent work have found\nsuccess by separating high-level planning from\nlow-level execution, which enables the model to\neffectively balance high-level planning objectives\nand low-level execution details. However, gener-\nating accurate plans remains difficult since LLMs\nare not inherently trained for this task.\nTo address this, we propose PLAN-AND -ACT, a\nnovel framework that incorporates explicit plan-\nning into LLM-based agents and introduces a scal-\nable method to enhance plan generation through\na novel synthetic data generation method. PLAN-\nAND -ACTconsists of a PLANNER model which\ngen",
+    "methods": [],
+    "text_length": 47495
+  },
+  {
+    "id": 32,
+    "filename": "Process Reward Models That Think.pdf",
+    "title": "Process Reward Models That Think",
+    "abstract": "Step-by-step verifiers—also known as process reward models (PRMs)—are a key\ningredient for test-time scaling, but training them requires expensive step-level\nsupervision. This work aims to build data-efficient PRMs as verbalized step-wise\nreward models that verify every step in the solution bygeneratinga verification\nchain-of-thought (CoT). We propose THINKPRM, a long CoT verifier fine-tuned\non orders of magnitude fewer process labels than those required by discriminative\nPRMs. Our approach capitalizes on the inherent reasoning abilities of long CoT\nmodels, and outperforms LLM-as-a-Judge and discriminative verifiers—using only\n1% of the process labels in PRM800K—across several challenging benchmarks.\nSpecifically, THINKPRM beats the baselines on ProcessBench, MATH-500, and\nAIME ’24 under b",
+    "methods": [
+      "THINKPRM, a long CoT verifier fine-tuned\non orders of magnitude fewer process labels than those required by discriminative\nPRMs"
+    ],
+    "text_length": 38230
+  },
+  {
+    "id": 33,
+    "filename": "Reasoning Models Can Be Effective Without Thinking.pdf",
+    "title": "Preprint. Under review.",
+    "abstract": "Recent LLMs have significantly improved reasoning capabilities, primarily\nby including an explicit, lengthy Thinking process as part of generation. In\nthis paper, we question whether this explicit thinking is necessary. Using\nthe state-of-the-art DeepSeek-R1-Distill-Qwen, we find that bypassing the\nthinking process via simple prompting, denoted as NoThinking , can be sur-\nprisingly effective. When controlling for the number of tokens, NoThinking\noutperforms Thinking across a diverse set of seven challenging reasoning\ndatasets—including mathematical problem solving, formal theorem prov-\ning, and coding—especially in low-budget settings, e.g., 51.3 vs. 28.9 on\nACM 23 with 700 tokens. Notably, the performance of NoThinking becomes\nmore competitive with pass@ kaskincreases. Building on this ob",
+    "methods": [],
+    "text_length": 37094
+  },
+  {
+    "id": 34,
+    "filename": "Reinforcement Learning for Reasoning in Large Language Models with One Training Example.pdf",
+    "title": "Reinforcement Learning for Reasoning in Large",
+    "abstract": "We show that reinforcement learning with verifiable reward using one training\nexample (1-shot RLVR) is effective in incentivizing the mathematical reasoning\ncapabilities of large language models (LLMs). Applying RLVR to the base model\nQwen2.5-Math-1.5B, we identify a single example that elevates model performance\non MATH500 from 36.0% to 73.6% (8.6% improvement beyond format correc-\ntion), and improves the average performance across six common mathematical\nreasoning benchmarks from 17.6% to 35.7% (7.0% non-format gain). This result\nmatches the performance obtained using the 1.2k DeepScaleR subset (MATH500:\n73.6%, average: 35.9%), which contains the aforementioned example. Furthermore,\nRLVR with only two examples even slightly exceeds these results (MATH500:\n74.8%, average: 36.6%). Similar ",
+    "methods": [],
+    "text_length": 43875
+  },
+  {
+    "id": 35,
+    "filename": "Rethinking Graph Structure Learning in the Era of LLMs.pdf",
+    "title": "RETHINKINGGRAPHSTRUCTURELEARNING IN THEERA OF",
+    "abstract": "Recently, the emergence of LLMs has prompted researchers to integrate language descriptions into\ngraphs, aiming to enhance model encoding capabilities from a data-centric perspective. This graph\nrepresentation is called text-attributed graphs (TAGs). A review of prior advancements highlights\nthat graph structure learning (GSL) is a pivotal technique for improving data utility, making it\nhighly relevant to efficient TAG learning. However, most GSL methods are tailored for traditional\ngraphs without textual information, underscoring the necessity of developing a new GSL paradigm.\nDespite clear motivations, it remains challenging: (1) How can we define a reasonable optimization\nobjective for GSL in the era of LLMs, considering the massive parameters in LLM? (2) How can we\ndesign an efficient ",
+    "methods": [],
+    "text_length": 47135
+  },
+  {
+    "id": 36,
+    "filename": "Rethinking Memory in LLM based Agents_ Representations, Operations, and Emerging Topics.pdf",
+    "title": "Rethinking Memory in LLM based Agents: Representations, Operations, and",
+    "abstract": ":Memory is fundamental to large language model (LLM)-based agents, but existing surveys emphasize application-level use\n(e.g., personalized dialogue), while overlooking the atomic operations governing memory dynamics. This work categorizes memory\ninto parametric (implicit in model weights) and contextual (explicit external data, structured/unstructured) forms, and defines six core\noperations: Consolidation, Updating, Indexing, Forgetting, Retrieval, and Condensation. Mapping these dimensions reveals four key\nresearch topics: long-term, long-context, parametric modification, and multi-source memory. The taxonomy provides a structured\nview of memory-related research, benchmarks, and tools, clarifying functional interactions in LLM-based agents and guiding future\nadvancements. The datasets, p",
+    "methods": [],
+    "text_length": 36455
+  },
+  {
+    "id": 37,
+    "filename": "SFT Memorizes, RL Generalizes_ A Comparative Study of Foundation Model  Post-training.pdf",
+    "title": "SFT Memorizes, RL Generalizes:",
+    "abstract": "Supervised fine-tuning (SFT) and reinforcement\nlearning (RL) are widely used post-training tech-\nniques for foundation models. However, their\nrespective role in enhancing model generaliza-\ntion in rule-based reasoning tasks remains un-\nclear. This paper studies the comparative effect\nof SFT and RL on generalization and memoriza-\ntion, focusing on text-based and visual reason-\ning tasks. We introduce GeneralPoints , an\narithmetic reasoning card game, and also con-\nsider V-IRL , a real-world navigation environ-\nment, to assess how models trained with SFT and\nRL generalize to unseen variants in both novel\ntextual rules and visual domains. We show that\nRL, especially when trained with an outcome-\nbased reward, generalizes in both the rule-based\ntextual and visual environments. SFT, in con-\ntra",
+    "methods": [
+      "GeneralPoints , an\narithmetic reasoning card game, and also con-\nsider V-IRL , a real-world navigation environ-\nment, to assess how models trained with SFT and\nRL generalize to unseen variants in both novel\ntextual rules and visual domains"
+    ],
+    "text_length": 41801
+  },
+  {
+    "id": 38,
+    "filename": "Seeing from Another Perspective_ Evaluating Multi-View Understanding in  MLLMs.pdf",
+    "title": "Seeing from Another Perspective:",
+    "abstract": "Multi-view understanding, the ability to reconcile visual in-\nformation across diverse viewpoints for effective naviga-\ntion, manipulation, and 3D scene comprehension, is a fun-\ndamental challenge in Multi-Modal Large Language Mod-\nels (MLLMs) to be used as embodied agents. While recent\nMLLMs have shown impressive advances in high-level rea-\nsoning and planning, they frequently fall short when con-\nfronted with multi-view geometric consistency and cross-\nview correspondence. To comprehensively evaluate the\nchallenges of MLLMs in multi-view scene reasoning, we\npropose All-Angles Bench, a benchmark of over 2,100 hu-\nman carefully annotated multi-view question–answer pairs\nacross 90diverse real-world scenes. Our six tasks (count-\ning, attribute identification, relative distance, relative di-\n",
+    "methods": [
+      "All-Angles Bench , a rich-annotated benchmark with over 2,100 Q&A pairs from 90 diverse scenes for evaluating\nmulti-view understanding of MLLMs"
+    ],
+    "text_length": 47823
+  },
+  {
+    "id": 39,
+    "filename": "Stop Summation_ Min-Form Credit Assignment Is All Process Reward Model Needs for Reasoning.pdf",
+    "title": "Stop Summation: Min-Form Credit Assignment Is All",
+    "abstract": "Process reward models (PRMs) have proven effective for test-time scaling of\nLarge Language Models (LLMs) on challenging reasoning tasks. However, reward\nhacking issues with PRMs limit their successful application in reinforcement fine-\ntuning. In this paper, we identify the main cause of PRM-induced reward hacking:\nthe canonical summation-form credit assignment in reinforcement learning (RL),\nwhich defines the value as cumulative gamma-decayed future rewards, easily\ninduces LLMs to hack steps with high rewards. To address this, we propose PURE:\nProcess s Upervised Reinforcement l Earning. The key innovation of PURE is a min-\nform credit assignment that formulates the value function as the minimum of future\nrewards. This method significantly alleviates reward hacking by limiting the value\nf",
+    "methods": [],
+    "text_length": 38979
+  },
+  {
+    "id": 40,
+    "filename": "Synthetic Data Generation & Multi-Step RL for Reasoning & Tool Use.pdf",
+    "title": "Synthetic Data Generation & Multi-Step RL",
+    "abstract": "Reinforcement learning has been shown to improve the performance of\nlarge language models. However, traditional approaches like RLHF or\nRLAIF treat the problem as single-step. As focus shifts toward more com-\nplex reasoning and agentic tasks, language models must take multiple\nsteps of text generation, reasoning and environment interaction before\ngenerating a solution. We propose a synthetic data generation and RL\nmethodology targeting multi-step optimization scenarios. This approach,\ncalled Step-Wise Reinforcement Learning (SWiRL), iteratively generates\nmulti-step reasoning and tool use data, and then learns from that data.\nIt employs a simple step-wise decomposition that breaks each multi-step\ntrajectory into multiple sub-trajectories corresponding to each action by\nthe original model. I",
+    "methods": [
+      "a synthetic data generation and RL\nmethodology targeting multi-step optimization scenarios"
+    ],
+    "text_length": 33527
+  },
+  {
+    "id": 41,
+    "filename": "T__ Re-thinking Temporal Search for Long-Form Video Understanding.pdf",
+    "title": "T*: Re-thinking Temporal Search for Long-Form Video Understanding",
+    "abstract": "Efficiently understanding long-form videos remains a sig-\nnificant challenge in computer vision. In this work, we re-\nvisit temporal search paradigms for long-form video under-\nstanding and address a fundamental issue pertaining to all\nstate-of-the-art (SOTA) long-context vision-language models\n(VLMs). Our contributions are twofold: First , we frame tem-\nporal search as a Long Video Haystack problem – finding\na minimal set of relevant frames (e.g., one to five) from tens\nof thousands based on specific queries. Upon this formula-\ntion, we introduce LV-H AYSTACK , the first dataset with 480\nhours of videos, 15,092human-annotated instances for both\ntraining and evaluation aiming to improve temporal search\nquality and efficiency. Results on LV-H AYSTACK highlight a\nsignificant research gap in ",
+    "methods": [],
+    "text_length": 45504
+  },
+  {
+    "id": 42,
+    "filename": "ToolRL_ Reward is All Tool Learning Needs.pdf",
+    "title": "ToolRL: Reward is All Tool Learning Needs",
+    "abstract": "Current Large Language Models (LLMs) of-\nten undergo supervised fine-tuning (SFT) to ac-\nquire tool use capabilities. However, SFT strug-\ngles to generalize to unfamiliar or complex tool\nuse scenarios. Recent advancements in rein-\nforcement learning (RL), particularly with R1-\nlike models, have demonstrated promising rea-\nsoning and generalization abilities. Yet, reward\ndesign for tool use presents unique challenges:\nmultiple tools may be invoked with diverse pa-\nrameters, and coarse-grained reward signals,\nsuch as answer matching, fail to offer the fine-\ngrained feedback required for effective learning.\nIn this work, we present the first comprehen-\nsive study on reward design for tool selection\nand application tasks within the RL paradigm.\nWe systematically explore a wide range of re-\nwar",
+    "methods": [],
+    "text_length": 42454
+  },
+  {
+    "id": 43,
+    "filename": "Training Large Language Models to Reason in a Continuous Latent Space.pdf",
+    "title": "Training Large Language Models to Reason in a",
+    "abstract": "",
+    "methods": [],
+    "text_length": 35506
+  },
+  {
+    "id": 44,
+    "filename": "ZeroSearch_ Incentivize the Search Capability of LLMs without Searching.pdf",
+    "title": "ZEROSEARCH : Incentivize the Search Capability",
+    "abstract": "Effective information searching is essential for enhancing the reasoning and gener-\nation capabilities of large language models (LLMs). Recent research has explored\nusing reinforcement learning (RL) to improve LLMs’ search capabilities by inter-\nacting with live search engines in real-world environments. While these approaches\nshow promising results, they face two major challenges: (1) Uncontrolled Doc-\nument Quality : The quality of documents returned by search engines is often\nunpredictable, introducing noise and instability into the training process. (2) Pro-\nhibitively High API Costs : RL training requires frequent rollouts, potentially\ninvolving hundreds of thousands of search requests, which incur substantial API ex-\npenses and severely constrain scalability. To address these challen",
+    "methods": [],
+    "text_length": 37401
+  }
+]

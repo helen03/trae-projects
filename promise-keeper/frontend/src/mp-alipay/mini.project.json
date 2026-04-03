@@ -1,0 +1,34 @@
+{
+  "miniprogramRoot": "dist/dev/mp-alipay/",
+  "projectname": "promise-keeper",
+  "description": "自律挑战 - 帮你完成目标的App",
+  "appid": "2023your_appid_here",
+  "client": {
+    "enableAppxNg": true
+  },
+  "compileOptions": {
+    "component2": true,
+    "enableAppxNg": true
+  },
+  "developOptions": {
+    "hotReload": true
+  },
+  "pluginResolution": {},
+  "scripts": {},
+  "enableAppxNg": true,
+  "uploadExclude": [
+    "*.map",
+    ".DS_Store",
+    "node_modules/*"
+  ],
+  "include": [
+    "**/*.js",
+    "**/*.json",
+    "**/*.axml",
+    "**/*.acss",
+    "**/*.sjs"
+  ],
+  "exclude": [
+    "node_modules/**/*"
+  ]
+}

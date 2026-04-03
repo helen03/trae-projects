@@ -1,0 +1,38 @@
+{
+  "name": "promise-keeper-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:h5": "uni",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "dev:mp-alipay": "uni -p mp-alipay",
+    "dev:mp-baidu": "uni -p mp-baidu",
+    "dev:mp-toutiao": "uni -p mp-toutiao",
+    "dev:app": "uni -p app",
+    "dev:app-android": "uni -p app-android",
+    "dev:app-ios": "uni -p app-ios",
+    "build:h5": "uni build",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "build:mp-alipay": "uni build -p mp-alipay",
+    "build:mp-baidu": "uni build -p mp-baidu",
+    "build:mp-toutiao": "uni build -p mp-toutiao",
+    "build:app": "uni build -p app",
+    "build:app-android": "uni build -p app-android",
+    "build:app-ios": "uni build -p app-ios"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "^3.0.0-alpha-4010520240507001",
+    "@dcloudio/uni-components": "^3.0.0-alpha-4010520240507001",
+    "@dcloudio/uni-h5": "^3.0.0-alpha-4010520240507001",
+    "@dcloudio/uni-mp-weixin": "^3.0.0-alpha-4010520240507001",
+    "pinia": "^2.3.1",
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.4.8",
+    "@dcloudio/uni-cli-shared": "^3.0.0-alpha-4010520240507001",
+    "@dcloudio/uni-stacktracey": "^3.0.0-alpha-4010520240507001",
+    "@dcloudio/vite-plugin-uni": "^3.0.0-alpha-4010520240507001",
+    "vite": "^5.2.8"
+  }
+}

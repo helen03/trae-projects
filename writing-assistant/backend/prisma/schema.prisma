@@ -1,0 +1,1615 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 用户表
+model User {
+  id            String    @id @default(uuid())
+  email         String?   @unique
+  phone         String?   @unique
+  passwordHash  String?   @map("password_hash")
+  nickname      String?
+  avatar        String?
+  status        UserStatus @default(ACTIVE)
+  emailVerified Boolean   @default(false) @map("email_verified")
+  phoneVerified Boolean   @default(false) @map("phone_verified")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  lastLoginAt   DateTime? @map("last_login_at")
+
+  // 关联
+  sessions      Session[]
+  devices       Device[]
+  loginAttempts LoginAttempt[]
+  refreshTokens RefreshToken[]
+
+  // 小说创作关联
+  books         Book[]
+
+  // 文档管理关联
+  projects      Project[]
+  folders       Folder[]
+  documents     Document[]
+  documentImports DocumentImport[]
+  documentExports DocumentExport[]
+  recycleBinItems RecycleBin[]
+  
+  // 版本控制关联
+  articleTemplates ArticleTemplate[]
+  hotTopics     HotTopic[]
+  articleDrafts ArticleDraft[]
+
+  // 视频脚本关联
+  videoScripts  VideoScript[]
+
+  // 模板市场关联
+  templates     Template[]
+  templateFavorites TemplateFavorite[]
+  templateRatings TemplateRating[]
+  templateApplications TemplateApplication[]
+
+  @@index([email])
+  @@index([phone])
+  @@index([status])
+  @@map("users")
+}
+
+// 用户状态枚举
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  DELETED
+}
+
+// 会话表 - 管理用户登录会话
+model Session {
+  id           String        @id @default(uuid())
+  userId       String        @map("user_id")
+  deviceId     String?       @map("device_id")
+  ipAddress    String?       @map("ip_address")
+  userAgent    String?       @map("user_agent")
+  location     String?       // 登录地点
+  status       SessionStatus @default(ACTIVE)
+  startedAt    DateTime      @default(now()) @map("started_at")
+  lastActiveAt DateTime      @default(now()) @map("last_active_at")
+  expiresAt    DateTime      @map("expires_at")
+  endedAt      DateTime?     @map("ended_at")
+  endedReason  String?       @map("ended_reason")
+  
+  // 关联
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device       Device?       @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+  
+  @@index([userId])
+  @@index([deviceId])
+  @@index([status])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+// 会话状态枚举
+enum SessionStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  LOGGED_OUT
+}
+
+// 设备表 - 管理用户登录设备
+model Device {
+  id            String        @id @default(uuid())
+  userId        String        @map("user_id")
+  deviceType    DeviceType    @map("device_type")
+  deviceName    String?       @map("device_name")
+  deviceModel   String?       @map("device_model")
+  os            String?       // 操作系统
+  osVersion     String?       @map("os_version")
+  browser       String?       // 浏览器
+  browserVersion String?      @map("browser_version")
+  fingerprint   String?       @map("device_fingerprint") // 设备指纹
+  pushToken     String?       @map("push_token") // 推送令牌
+  isTrusted     Boolean       @default(false) @map("is_trusted")
+  isCurrent     Boolean       @default(false) @map("is_current")
+  firstLoginAt  DateTime      @default(now()) @map("first_login_at")
+  lastLoginAt   DateTime      @default(now()) @map("last_login_at")
+  lastIpAddress String?       @map("last_ip_address")
+  
+  // 关联
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions      Session[]
+  refreshTokens RefreshToken[]
+  
+  @@index([userId])
+  @@index([deviceType])
+  @@index([fingerprint])
+  @@map("devices")
+}
+
+// 设备类型枚举
+enum DeviceType {
+  WEB
+  MOBILE_IOS
+  MOBILE_ANDROID
+  DESKTOP_MAC
+  DESKTOP_WINDOWS
+  DESKTOP_LINUX
+  TABLET
+  UNKNOWN
+}
+
+// 刷新令牌表 - 管理JWT刷新令牌
+model RefreshToken {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  deviceId    String?   @map("device_id")
+  tokenHash   String    @unique @map("token_hash") // 令牌哈希，不存储原始令牌
+  expiresAt   DateTime  @map("expires_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  revokedAt   DateTime? @map("revoked_at")
+  revokedReason String? @map("revoked_reason")
+  replacedBy  String?   @map("replaced_by") // 被哪个新令牌替换
+  
+  // 关联
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device      Device?   @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+  
+  @@index([userId])
+  @@index([deviceId])
+  @@index([tokenHash])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+// 登录尝试记录表 - 安全审计和防暴力破解
+model LoginAttempt {
+  id          String    @id @default(uuid())
+  userId      String?   @map("user_id")
+  identifier  String    // 登录标识（邮箱/手机号）
+  method      LoginMethod @map("login_method")
+  ipAddress   String    @map("ip_address")
+  userAgent   String?   @map("user_agent")
+  success     Boolean
+  failureReason String? @map("failure_reason")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  
+  // 关联
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  @@index([userId])
+  @@index([identifier])
+  @@index([ipAddress])
+  @@index([createdAt])
+  @@map("login_attempts")
+}
+
+// 登录方式枚举
+enum LoginMethod {
+  EMAIL_PASSWORD
+  PHONE_CODE
+  EMAIL_CODE
+  OAUTH_GOOGLE
+  OAUTH_GITHUB
+  OAUTH_WECHAT
+  REFRESH_TOKEN
+}
+
+// 验证码记录表 - 存储验证码发送记录
+model VerificationCode {
+  id          String    @id @default(uuid())
+  identifier  String    // 邮箱或手机号
+  type        VerificationType @map("verification_type")
+  codeHash    String    @map("code_hash") // 验证码哈希
+  purpose     CodePurpose
+  expiresAt   DateTime  @map("expires_at")
+  attempts    Int       @default(0) // 验证尝试次数
+  verified    Boolean   @default(false)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  verifiedAt  DateTime? @map("verified_at")
+  ipAddress   String?   @map("ip_address")
+  
+  @@index([identifier])
+  @@index([type])
+  @@index([expiresAt])
+  @@map("verification_codes")
+}
+
+// 验证码类型
+enum VerificationType {
+  EMAIL
+  PHONE
+}
+
+// 验证码用途
+enum CodePurpose {
+  LOGIN
+  REGISTER
+  RESET_PASSWORD
+  CHANGE_EMAIL
+  CHANGE_PHONE
+  BIND_EMAIL
+  BIND_PHONE
+}
+
+// 系统配置表
+model SystemConfig {
+  id          String    @id @default(uuid())
+  key         String    @unique
+  value       String
+  description String?
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  
+  @@map("system_configs")
+}
+
+// ==================== 小说创作场景数据模型 ====================
+
+// 书籍表 - 小说项目
+model Book {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id")
+  title         String
+  subtitle      String?
+  description   String?   @db.Text
+  coverImage    String?   @map("cover_image")
+  status        BookStatus @default(WRITING)
+  wordCount     Int       @default(0) @map("word_count")
+  targetWordCount Int?    @map("target_word_count")
+  genre         String?   // 类型/流派
+  tags          String[]  // 标签
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  completedAt   DateTime? @map("completed_at")
+  
+  // 关联
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapters      Chapter[]
+  characters    Character[]
+  characterRelations CharacterRelation[]
+  plots         Plot[]
+  plotNodes     PlotNode[]
+  plotEdges     PlotEdge[]
+  worldSettings WorldSetting[]
+  
+  @@index([userId])
+  @@index([status])
+  @@map("books")
+}
+
+// 书籍状态枚举
+enum BookStatus {
+  PLANNING    // 规划中
+  WRITING     // 写作中
+  EDITING     // 编辑中
+  COMPLETED   // 已完成
+  PUBLISHED   // 已发布
+  ARCHIVED    // 已归档
+}
+
+// 章节表
+model Chapter {
+  id            String    @id @default(uuid())
+  bookId        String    @map("book_id")
+  title         String
+  content       String?   @db.Text
+  summary       String?   @db.Text
+  order         Int       @default(0) // 排序
+  wordCount     Int       @default(0) @map("word_count")
+  status        ChapterStatus @default(DRAFT)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  book          Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  plotNodes     PlotNode[]
+  
+  @@index([bookId])
+  @@index([order])
+  @@map("chapters")
+}
+
+// 章节状态枚举
+enum ChapterStatus {
+  DRAFT       // 草稿
+  WRITING     // 写作中
+  REVIEWING   // 审核中
+  COMPLETED   // 已完成
+}
+
+// 角色表
+model Character {
+  id            String    @id @default(uuid())
+  bookId        String    @map("book_id")
+  name          String
+  aliases       String[]  // 别名/绰号
+  avatar        String?   // 头像
+  role          CharacterRole @default(SUPPORTING) // 角色类型
+  gender        Gender?
+  age           String?   // 年龄（可以是范围或描述）
+  birthday      String?   // 生日
+  occupation    String?   // 职业
+  appearance    String?   @db.Text // 外貌描述
+  personality   String?   @db.Text // 性格特点
+  background    String?   @db.Text // 背景故事
+  goals         String?   @db.Text // 目标/动机
+  conflicts     String?   @db.Text // 内心冲突
+  relationships String?   @db.Text // 关系概述
+  notes         String?   @db.Text // 备注
+  importance    Int       @default(3) // 重要程度 1-5
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  book          Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  relationsFrom CharacterRelation[] @relation("RelationFrom")
+  relationsTo   CharacterRelation[] @relation("RelationTo")
+  
+  @@index([bookId])
+  @@index([role])
+  @@map("characters")
+}
+
+// 角色类型枚举
+enum CharacterRole {
+  PROTAGONIST     // 主角
+  DEUTERAGONIST   // 次主角
+  ANTAGONIST      // 反派
+  SUPPORTING      // 配角
+  MINOR           // 次要角色
+  CAMEO           // 客串
+}
+
+// 性别枚举
+enum Gender {
+  MALE
+  FEMALE
+  NON_BINARY
+  UNKNOWN
+}
+
+// 角色关系表
+model CharacterRelation {
+  id            String    @id @default(uuid())
+  bookId        String    @map("book_id")
+  fromId        String    @map("from_id")
+  toId          String    @map("to_id")
+  type          RelationType
+  description   String?   // 关系描述
+  strength      Int       @default(3) // 关系强度 1-5
+  isBidirectional Boolean @default(false) @map("is_bidirectional")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  book          Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  from          Character @relation("RelationFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to            Character @relation("RelationTo", fields: [toId], references: [id], onDelete: Cascade)
+  
+  @@unique([fromId, toId, type])
+  @@index([bookId])
+  @@index([fromId])
+  @@index([toId])
+  @@map("character_relations")
+}
+
+// 关系类型枚举
+enum RelationType {
+  FAMILY      // 家人
+  FRIEND      // 朋友
+  ENEMY       // 敌人
+  LOVER       // 恋人
+  MENTOR      // 导师
+  STUDENT     // 学生
+  COLLEAGUE   // 同事
+  RIVAL       // 竞争对手
+  ALLY        // 盟友
+  MASTER      // 主仆
+  OTHER       // 其他
+}
+
+// 情节线表
+model Plot {
+  id            String    @id @default(uuid())
+  bookId        String    @map("book_id")
+  name          String
+  description   String?   @db.Text
+  color         String    @default("#3b82f6") // 情节线颜色
+  importance    PlotImportance @default(SECONDARY)
+  status        PlotStatus @default(ACTIVE)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  book          Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  nodes         PlotNode[]
+  
+  @@index([bookId])
+  @@map("plots")
+}
+
+// 情节重要性枚举
+enum PlotImportance {
+  MAIN        // 主线
+  SECONDARY   // 支线
+  BACKGROUND  // 背景线
+}
+
+// 情节状态枚举
+enum PlotStatus {
+  ACTIVE      // 进行中
+  COMPLETED   // 已完成
+  PLANNED     // 计划中
+  DROPPED     // 已废弃
+}
+
+// 情节节点表（用于情节地图）
+model PlotNode {
+  id            String    @id @default(uuid())
+  bookId        String    @map("book_id")
+  plotId        String    @map("plot_id")
+  chapterId     String?   @map("chapter_id") // 关联章节
+  title         String
+  description   String?   @db.Text
+  type          NodeType  @default(EVENT)
+  positionX     Float     @map("position_x") // 可视化位置
+  positionY     Float     @map("position_y")
+  status        NodeStatus @default(PENDING)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  book          Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  plot          Plot      @relation(fields: [plotId], references: [id], onDelete: Cascade)
+  chapter       Chapter?  @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  
+  @@index([bookId])
+  @@index([plotId])
+  @@index([chapterId])
+  @@map("plot_nodes")
+}
+
+// 节点类型枚举
+enum NodeType {
+  EVENT       // 事件
+  SCENE       // 场景
+  DECISION    // 决策点
+  CLIMAX      // 高潮
+  RESOLUTION  // 结局
+  HOOK        // 钩子
+}
+
+// 节点状态枚举
+enum NodeStatus {
+  PENDING     // 待处理
+  IN_PROGRESS // 进行中
+  COMPLETED   // 已完成
+  CANCELLED   // 已取消
+}
+
+// 情节边表（节点间连接）
+model PlotEdge {
+  id            String    @id @default(uuid())
+  bookId        String    @map("book_id")
+  sourceId      String    @map("source_id")
+  targetId      String    @map("target_id")
+  label         String?   // 连接标签
+  type          EdgeType  @default(SEQUENTIAL)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  
+  // 关联
+  book          Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  
+  @@index([bookId])
+  @@index([sourceId])
+  @@index([targetId])
+  @@map("plot_edges")
+}
+
+// 边类型枚举
+enum EdgeType {
+  SEQUENTIAL  // 顺序
+  CAUSAL      // 因果
+  PARALLEL    // 并行
+  ALTERNATIVE // 替代
+  FLASHBACK   // 闪回
+  FORESHADOW  // 伏笔
+}
+
+// 世界观设定表
+model WorldSetting {
+  id            String    @id @default(uuid())
+  bookId        String    @map("book_id")
+  category      WorldCategory
+  name          String
+  content       String    @db.Text
+  description   String?   @db.Text // 简短描述
+  parentId      String?   @map("parent_id") // 父级设定（层级结构）
+  order         Int       @default(0)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  book          Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  parent        WorldSetting? @relation("WorldSettingHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children      WorldSetting[] @relation("WorldSettingHierarchy")
+  
+  @@index([bookId])
+  @@index([category])
+  @@index([parentId])
+  @@map("world_settings")
+}
+
+// 世界观类别枚举
+enum WorldCategory {
+  OVERVIEW        // 概述
+  GEOGRAPHY       // 地理环境
+  HISTORY         // 历史背景
+  CULTURE         // 文化习俗
+  POLITICS        // 政治体系
+  ECONOMY         // 经济体系
+  MAGIC_SYSTEM    // 魔法/能力体系
+  TECHNOLOGY      // 科技水平
+  RACES           // 种族/物种
+  ORGANIZATIONS   // 组织/势力
+  LOCATIONS       // 地点/场景
+  ITEMS           // 物品/道具
+  LANGUAGES       // 语言
+  RELIGIONS       // 宗教/信仰
+  CONFLICTS       // 冲突/矛盾
+  OTHER           // 其他
+}
+
+// ==================== 文档管理模块 ====================
+
+// 项目表 - 用户的写作项目
+model Project {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  name        String
+  description String?
+  coverImage  String?   @map("cover_image")
+  status      ProjectStatus @default(ACTIVE)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at") // 软删除时间
+  
+  // 关联
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folders     Folder[]
+  documents   Document[]
+  documentImports DocumentImport[]
+  
+  @@index([userId])
+  @@index([status])
+  @@index([deletedAt])
+  @@map("projects")
+}
+
+// 项目状态枚举
+enum ProjectStatus {
+  ACTIVE
+  ARCHIVED
+  DELETED
+}
+
+// 文件夹表 - 项目内的文件夹结构
+model Folder {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  userId      String    @map("user_id")
+  parentId    String?   @map("parent_id") // 父文件夹ID，支持嵌套
+  name        String
+  sortOrder   Int       @default(0) @map("sort_order")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  
+  // 关联
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent      Folder?   @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Folder[]  @relation("FolderHierarchy")
+  documents   Document[]
+  
+  @@index([projectId])
+  @@index([userId])
+  @@index([parentId])
+  @@index([deletedAt])
+  @@map("folders")
+}
+
+// 文档表 - 用户的写作文档
+model Document {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  userId      String    @map("user_id")
+  folderId    String?   @map("folder_id")
+  title       String
+  content     String    @db.Text // 文档内容（Markdown格式）
+  wordCount   Int       @default(0) @map("word_count")
+  charCount   Int       @default(0) @map("char_count")
+  status      DocumentStatus @default(DRAFT)
+  sortOrder   Int       @default(0) @map("sort_order")
+  isFavorite  Boolean   @default(false) @map("is_favorite")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at") // 软删除时间
+  
+  // 关联
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folder      Folder?   @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  versions    DocumentVersion[]
+  branches    DocumentBranch[]
+  versionsV2  DocumentVersionV2[]
+  
+  @@index([projectId])
+  @@index([userId])
+  @@index([folderId])
+  @@index([status])
+  @@index([isFavorite])
+  @@index([deletedAt])
+  @@index([updatedAt])
+  @@map("documents")
+}
+
+// 文档状态枚举
+enum DocumentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// 文档版本表 - 文档历史版本
+model DocumentVersion {
+  id          String    @id @default(uuid())
+  documentId  String    @map("document_id")
+  userId      String    @map("user_id")
+  title       String
+  content     String    @db.Text
+  wordCount   Int       @default(0) @map("word_count")
+  charCount   Int       @default(0) @map("char_count")
+  version     Int       // 版本号
+  changeSummary String? @map("change_summary") // 变更摘要
+  createdAt   DateTime  @default(now()) @map("created_at")
+  
+  // 关联
+  document    Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  
+  @@index([documentId])
+  @@index([version])
+  @@map("document_versions")
+}
+
+// 文档导入记录表
+model DocumentImport {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  projectId   String    @map("project_id")
+  folderId    String?   @map("folder_id")
+  documentId  String?   @map("document_id") // 导入成功后创建的文档ID
+  originalName String   @map("original_name")
+  fileType    ImportFileType @map("file_type")
+  fileSize    Int       @map("file_size")
+  filePath    String    @map("file_path") // 临时存储路径
+  status      ImportStatus @default(PENDING)
+  errorMessage String?  @map("error_message")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  completedAt DateTime? @map("completed_at")
+  
+  // 关联
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([projectId])
+  @@index([status])
+  @@map("document_imports")
+}
+
+// 导入文件类型枚举
+enum ImportFileType {
+  DOCX
+  DOC
+  MD
+  TXT
+  RTF
+}
+
+// 导入状态枚举
+enum ImportStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+// 文档导出记录表
+model DocumentExport {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  documentId  String    @map("document_id")
+  fileType    ExportFileType @map("file_type")
+  fileSize    Int?      @map("file_size")
+  filePath    String?   @map("file_path") // 导出文件存储路径
+  downloadUrl String?   @map("download_url")
+  expiresAt   DateTime? @map("expires_at") // 下载链接过期时间
+  status      ExportStatus @default(PENDING)
+  errorMessage String?  @map("error_message")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  completedAt DateTime? @map("completed_at")
+  
+  // 关联
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([documentId])
+  @@index([status])
+  @@map("document_exports")
+}
+
+// 导出文件类型枚举
+enum ExportFileType {
+  DOCX
+  MD
+  TXT
+  PDF
+  HTML
+}
+
+// 导出状态枚举
+enum ExportStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  EXPIRED
+}
+
+// 回收站表 - 存储被删除的项目、文件夹、文档
+model RecycleBin {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  itemType    RecycleItemType @map("item_type")
+  itemId      String    @map("item_id")
+  itemData    String    @db.Text @map("item_data") // JSON格式的完整数据备份
+  originalPath String   @map("original_path") // 原始路径描述
+  deletedAt   DateTime  @default(now()) @map("deleted_at")
+  expiresAt   DateTime  @map("expires_at") // 自动清理时间（30天后）
+  restoredAt  DateTime? @map("restored_at")
+  
+  // 关联
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([itemType])
+  @@index([itemId])
+  @@index([deletedAt])
+  @@index([expiresAt])
+  @@map("recycle_bin")
+}
+
+// 回收站项目类型枚举
+enum RecycleItemType {
+  PROJECT
+  FOLDER
+  DOCUMENT
+}
+
+
+
+// ==================== 公众号文章场景数据模型 ====================
+
+// 文章排版模板表
+model ArticleTemplate {
+  id            String    @id @default(uuid())
+  userId        String?   @map("user_id") // 用户自定义模板，null为系统预设
+  name          String    // 模板名称
+  description   String?   // 模板描述
+  category      TemplateCategory // 模板分类
+  thumbnail     String?   // 模板缩略图
+  isSystem      Boolean   @default(false) @map("is_system") // 是否为系统预设
+  isPublic      Boolean   @default(false) @map("is_public") // 是否公开
+  status        TemplateStatus @default(ACTIVE)
+  
+  // 样式配置（JSON格式）
+  styleConfig   String    @map("style_config") @db.Text
+  
+  // 模板内容示例
+  sampleContent String?   @map("sample_content") @db.Text
+  
+  // 使用统计
+  useCount      Int       @default(0) @map("use_count")
+  
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  user          User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  drafts        ArticleDraft[]
+  
+  @@index([userId])
+  @@index([category])
+  @@index([isSystem])
+  @@index([status])
+  @@map("article_templates")
+}
+
+// 模板分类枚举
+enum TemplateCategory {
+  TEXT_IMAGE    // 图文风格
+  LIST          // 列表风格
+  QUOTE         // 引用风格
+  CARD          // 卡片风格
+  MINIMAL       // 极简风格
+  BUSINESS      // 商务风格
+  CREATIVE      // 创意风格
+  NEWS          // 新闻风格
+  TECH          // 科技风格
+  LIFESTYLE     // 生活方式
+  OTHER         // 其他
+}
+
+// 模板状态枚举
+enum TemplateStatus {
+  ACTIVE
+  INACTIVE
+  DELETED
+}
+
+// 热点话题表
+model HotTopic {
+  id            String    @id @default(uuid())
+  userId        String?   @map("user_id")
+  
+  // 话题信息
+  title         String    // 话题标题
+  summary       String?   @db.Text // 话题摘要
+  source        String    // 来源平台（微博、知乎、百度等）
+  sourceUrl     String?   @map("source_url") // 原始链接
+  category      String?   // 话题分类
+  
+  // 热度数据
+  hotScore      Float     @map("hot_score") // 热度分数
+  rank          Int?      // 排名
+  
+  // 统计数据
+  readCount     Int?      @map("read_count")
+  discussCount  Int?      @map("discuss_count")
+  
+  // 话题标签
+  tags          String[]
+  
+  // 相关图片
+  images        String[]
+  
+  // 抓取时间
+  fetchedAt     DateTime  @default(now()) @map("fetched_at")
+  
+  // 过期时间
+  expiresAt     DateTime  @map("expires_at")
+  
+  // 用户标记
+  isRead        Boolean   @default(false) @map("is_read")
+  isFavorite    Boolean   @default(false) @map("is_favorite")
+  
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  user          User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  @@index([userId])
+  @@index([source])
+  @@index([category])
+  @@index([hotScore])
+  @@index([fetchedAt])
+  @@index([expiresAt])
+  @@map("hot_topics")
+}
+
+// 文章草稿表
+model ArticleDraft {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id")
+  templateId    String?   @map("template_id")
+  
+  // 基本信息
+  title         String    // 文章标题
+  subtitle      String?   // 副标题
+  author        String?   // 作者
+  coverImage    String?   @map("cover_image") // 封面图
+  
+  // 内容
+  content       String    @db.Text // 文章内容（HTML格式）
+  rawContent    String?   @map("raw_content") @db.Text // 原始内容（Markdown）
+  
+  // 排版配置
+  styleConfig   String?   @map("style_config") @db.Text // JSON格式的样式配置
+  
+  // 状态
+  status        DraftStatus @default(DRAFT)
+  
+  // 统计
+  wordCount     Int       @default(0) @map("word_count")
+  readTime      Int       @default(0) @map("read_time") // 预计阅读时间（分钟）
+  
+  // 发布时间
+  publishedAt   DateTime? @map("published_at")
+  
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  template      ArticleTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  
+  @@index([userId])
+  @@index([templateId])
+  @@index([status])
+  @@index([updatedAt])
+  @@map("article_drafts")
+}
+
+// 草稿状态枚举
+enum DraftStatus {
+  DRAFT         // 草稿
+  PUBLISHED     // 已发布
+  SCHEDULED     // 定时发布
+  ARCHIVED      // 已归档
+}
+
+// ==================== 版本控制系统数据模型 ====================
+
+// 文档分支表 - 支持多分支版本控制
+model DocumentBranch {
+  id              String    @id @default(uuid())
+  documentId      String    @map("document_id")
+  userId          String    @map("user_id")
+  name            String    // 分支名称
+  description     String?   // 分支描述
+  isDefault       Boolean   @default(false) @map("is_default") // 是否默认分支
+  isProtected     Boolean   @default(false) @map("is_protected") // 是否受保护（禁止直接修改）
+  baseVersionId   String?   @map("base_version_id") // 基于哪个版本创建的分支
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at") // 软删除
+  
+  // 关联
+  document        Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  versions        DocumentVersionV2[]
+  
+  @@index([documentId])
+  @@index([userId])
+  @@index([isDefault])
+  @@index([deletedAt])
+  @@unique([documentId, name])
+  @@map("document_branches")
+}
+
+// 文档版本表V2 - 增强版版本控制
+model DocumentVersionV2 {
+  id              String    @id @default(uuid())
+  documentId      String    @map("document_id")
+  branchId        String    @map("branch_id")
+  userId          String    @map("user_id")
+  
+  // 版本内容
+  title           String
+  content         String    @db.Text
+  wordCount       Int       @default(0) @map("word_count")
+  charCount       Int       @default(0) @map("char_count")
+  
+  // 版本信息
+  versionNumber   Int       @map("version_number") // 分支内版本号
+  commitMessage   String?   @map("commit_message") // 提交说明
+  
+  // 差异存储（增量存储）
+  diffFromPrev    String?   @map("diff_from_prev") @db.Text // 与上一版本的差异（JSON格式）
+  diffPatch       String?   @map("diff_patch") @db.Text // 差异补丁
+  
+  // 版本关系
+  parentVersionId String?   @map("parent_version_id") // 父版本ID
+  mergeFromId     String?   @map("merge_from_id") // 合并来源版本ID
+  mergeFromBranch String?   @map("merge_from_branch") // 合并来源分支
+  
+  // 标签和标记
+  tags            String[]  // 版本标签
+  isTagged        Boolean   @default(false) @map("is_tagged") // 是否有标签
+  
+  // 自动保存标记
+  isAutoSave      Boolean   @default(false) @map("is_auto_save") // 是否为自动保存
+  autoSaveSession String?   @map("auto_save_session") // 自动保存会话ID
+  
+  // 统计信息
+  changesAdded    Int       @default(0) @map("changes_added") // 新增字符数
+  changesDeleted  Int       @default(0) @map("changes_deleted") // 删除字符数
+  
+  createdAt       DateTime  @default(now()) @map("created_at")
+  
+  // 关联
+  document        Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  branch          DocumentBranch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  
+  @@index([documentId])
+  @@index([branchId])
+  @@index([userId])
+  @@index([versionNumber])
+  @@index([parentVersionId])
+  @@index([isAutoSave])
+  @@index([createdAt])
+  @@unique([branchId, versionNumber])
+  @@map("document_versions_v2")
+}
+
+// 版本对比记录表 - 缓存对比结果
+model VersionComparison {
+  id              String    @id @default(uuid())
+  documentId      String    @map("document_id")
+  fromVersionId   String    @map("from_version_id")
+  toVersionId     String    @map("to_version_id")
+  
+  // 对比结果
+  diffResult      String    @map("diff_result") @db.Text // JSON格式的对比结果
+  additions       Int       @default(0) // 新增行数
+  deletions       Int       @default(0) // 删除行数
+  modifications   Int       @default(0) // 修改行数
+  
+  // 缓存控制
+  createdAt       DateTime  @default(now()) @map("created_at")
+  expiresAt       DateTime  @map("expires_at") // 缓存过期时间
+  
+  @@index([documentId])
+  @@index([fromVersionId])
+  @@index([toVersionId])
+  @@unique([fromVersionId, toVersionId])
+  @@map("version_comparisons")
+}
+
+// 版本标签表 - 为重要版本打标签
+model VersionTag {
+  id              String    @id @default(uuid())
+  versionId       String    @map("version_id")
+  userId          String    @map("user_id")
+  name            String    // 标签名称
+  description     String?   // 标签描述
+  color           String    @default("#3b82f6") // 标签颜色
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  @@index([versionId])
+  @@index([userId])
+  @@index([name])
+  @@unique([versionId, name])
+  @@map("version_tags")
+}
+
+// ==================== 模板市场数据模型 ====================
+
+// 模板分类表
+model TemplateCategory {
+  id            String    @id @default(uuid())
+  name          String    // 分类名称
+  slug          String    @unique // URL友好的标识
+  description   String?   // 分类描述
+  icon          String?   // 分类图标
+  color         String?   // 分类颜色
+  parentId      String?   @map("parent_id") // 父分类ID，支持层级
+  sortOrder     Int       @default(0) @map("sort_order")
+  isActive      Boolean   @default(true) @map("is_active")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  // 关联
+  parent        TemplateCategory? @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children      TemplateCategory[] @relation("CategoryHierarchy")
+  templates     Template[]
+
+  @@index([parentId])
+  @@index([isActive])
+  @@index([sortOrder])
+  @@map("template_categories")
+}
+
+// 模板标签表
+model TemplateTag {
+  id            String    @id @default(uuid())
+  name          String    @unique // 标签名称
+  slug          String    @unique // URL友好的标识
+  description   String?   // 标签描述
+  color         String?   // 标签颜色
+  icon          String?   // 标签图标
+  useCount      Int       @default(0) @map("use_count") // 使用次数
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  // 关联
+  templates     TemplateTagRelation[]
+
+  @@index([name])
+  @@map("template_tags")
+}
+
+// 模板表
+model Template {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id") // 上传者ID
+  categoryId    String    @map("category_id") // 分类ID
+
+  // 基本信息
+  name          String    // 模板名称
+  slug          String    @unique // URL友好的标识
+  description   String?   @db.Text // 模板描述
+  summary       String?   // 简短摘要
+
+  // 媒体文件
+  thumbnail     String?   // 缩略图URL
+  previewImages String[]  @map("preview_images") // 预览图列表
+  fileUrl       String    @map("file_url") // 模板文件URL
+  fileSize      Int       @map("file_size") // 文件大小（字节）
+  fileType      String    @map("file_type") // 文件类型（如：docx, md, json等）
+
+  // 内容数据
+  content       String?   @db.Text // 模板内容（如果是文本类型）
+  structure     String?   @db.Text // 模板结构数据（JSON格式）
+  variables     String?   @db.Text // 模板变量定义（JSON格式）
+
+  // 元数据
+  version       String    @default("1.0.0") // 模板版本
+  language      String    @default("zh") // 语言
+  license       String    @default("MIT") // 许可证
+  authorName    String?   @map("author_name") // 作者名称（可不同于上传者）
+  authorUrl     String?   @map("author_url") // 作者链接
+
+  // 统计信息
+  downloadCount Int       @default(0) @map("download_count")
+  viewCount     Int       @default(0) @map("view_count")
+  favoriteCount Int       @default(0) @map("favorite_count")
+  ratingSum     Int       @default(0) @map("rating_sum") // 评分总和
+  ratingCount   Int       @default(0) @map("rating_count") // 评分次数
+
+  // 状态
+  status        TemplateMarketStatus @default(PENDING)
+  isPublic      Boolean   @default(false) @map("is_public")
+  isFeatured    Boolean   @default(false) @map("is_featured")
+  isOfficial    Boolean   @default(false) @map("is_official")
+
+  // 审核信息
+  reviewedAt    DateTime? @map("reviewed_at")
+  reviewedBy    String?   @map("reviewed_by")
+  reviewComment String?   @map("review_comment")
+
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  publishedAt   DateTime? @map("published_at")
+
+  // 关联
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category      TemplateCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  tags          TemplateTagRelation[]
+  favorites     TemplateFavorite[]
+  downloads     TemplateDownload[]
+  ratings       TemplateRating[]
+
+  @@index([userId])
+  @@index([categoryId])
+  @@index([status])
+  @@index([isPublic])
+  @@index([isFeatured])
+  @@index([createdAt])
+  @@index([downloadCount])
+  @@index([favoriteCount])
+  @@index([slug])
+  @@fulltext([name, description])
+  @@map("templates")
+}
+
+// 模板状态枚举
+enum TemplateMarketStatus {
+  PENDING     // 待审核
+  APPROVED    // 已通过
+  REJECTED    // 已拒绝
+  ARCHIVED    // 已归档
+  DELETED     // 已删除
+}
+
+// 模板标签关联表
+model TemplateTagRelation {
+  id            String    @id @default(uuid())
+  templateId    String    @map("template_id")
+  tagId         String    @map("tag_id")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  // 关联
+  template      Template  @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  tag           TemplateTag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([templateId, tagId])
+  @@index([tagId])
+  @@map("template_tag_relations")
+}
+
+// 模板收藏表
+model TemplateFavorite {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id")
+  templateId    String    @map("template_id")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  // 关联
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  template      Template  @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, templateId])
+  @@index([userId])
+  @@index([templateId])
+  @@index([createdAt])
+  @@map("template_favorites")
+}
+
+// 模板下载记录表
+model TemplateDownload {
+  id            String    @id @default(uuid())
+  userId        String?   @map("user_id") // 可选，未登录用户也能下载
+  templateId    String    @map("template_id")
+  ipAddress     String?   @map("ip_address")
+  userAgent     String?   @map("user_agent")
+  source        String?   // 下载来源（market, direct, api等）
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  // 关联
+  template      Template  @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([templateId])
+  @@index([createdAt])
+  @@map("template_downloads")
+}
+
+// 模板评分表
+model TemplateRating {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id")
+  templateId    String    @map("template_id")
+  rating        Int       // 评分 1-5
+  comment       String?   @db.Text // 评论内容
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  // 关联
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  template      Template  @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, templateId])
+  @@index([templateId])
+  @@index([rating])
+  @@map("template_ratings")
+}
+
+// 模板应用记录表 - 记录用户使用模板创建的内容
+model TemplateApplication {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id")
+  templateId    String    @map("template_id")
+
+  // 应用信息
+  targetType    String    @map("target_type") // 应用目标类型（document, book, article等）
+  targetId      String    @map("target_id") // 目标ID
+  targetTitle   String    @map("target_title") // 目标标题
+
+  // 变量数据
+  variables     String?   @db.Text // 使用的变量值（JSON格式）
+
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  // 关联
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([templateId])
+  @@index([targetType])
+  @@index([createdAt])
+  @@map("template_applications")
+}
+
+// 合并请求表 - 分支合并管理
+model MergeRequest {
+  id              String    @id @default(uuid())
+  documentId      String    @map("document_id")
+  sourceBranchId  String    @map("source_branch_id")
+  targetBranchId  String    @map("target_branch_id")
+  sourceVersionId String    @map("source_version_id")
+  userId          String    @map("user_id")
+  
+  // 合并信息
+  title           String    // 合并请求标题
+  description     String?   @db.Text // 合并请求描述
+  
+  // 状态
+  status          MergeStatus @default(OPEN)
+  
+  // 冲突解决
+  hasConflicts    Boolean   @default(false) @map("has_conflicts") // 是否有冲突
+  conflictData    String?   @map("conflict_data") @db.Text // 冲突数据
+  
+  // 审核
+  reviewedBy      String?   @map("reviewed_by") // 审核人
+  reviewedAt      DateTime? @map("reviewed_at") // 审核时间
+  reviewComment   String?   @map("review_comment") // 审核意见
+  
+  // 合并结果
+  mergedVersionId String?   @map("merged_version_id") // 合并后创建的版本ID
+  mergedAt        DateTime? @map("merged_at") // 合并时间
+  
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  
+  @@index([documentId])
+  @@index([sourceBranchId])
+  @@index([targetBranchId])
+  @@index([userId])
+  @@index([status])
+  @@map("merge_requests")
+}
+
+// 合并状态枚举
+enum MergeStatus {
+  OPEN        // 待处理
+  MERGED      // 已合并
+  REJECTED    // 已拒绝
+  CONFLICT    // 有冲突
+  CLOSED      // 已关闭
+}
+
+// 自动保存配置表 - 用户级别的自动保存设置
+model AutoSaveConfig {
+  id              String    @id @default(uuid())
+  userId          String    @unique @map("user_id")
+  documentId      String?   @map("document_id") // null表示全局设置
+  
+  // 自动保存配置
+  enabled         Boolean   @default(true)
+  intervalSeconds Int       @default(30) @map("interval_seconds") // 自动保存间隔
+  maxVersions     Int       @default(50) @map("max_versions") // 最大保留版本数
+  keepDays        Int       @default(30) @map("keep_days") // 保留天数
+  
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  
+  @@index([userId])
+  @@index([documentId])
+  @@map("auto_save_configs")
+}
+
+// ==================== 视频脚本场景数据模型 ====================
+
+// 视频脚本项目表
+model VideoScript {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id")
+  title         String    // 脚本标题
+  description   String?   @db.Text // 脚本描述
+  coverImage    String?   @map("cover_image") // 封面图
+  status        VideoScriptStatus @default(DRAFT)
+  
+  // 视频基本信息
+  videoType     VideoType @map("video_type") // 视频类型
+  targetDuration Int?     @map("target_duration") // 目标时长（秒）
+  aspectRatio   String    @default("16:9") @map("aspect_ratio") // 画面比例
+  resolution    String?   // 分辨率
+  
+  // 统计信息
+  totalDuration Int       @default(0) @map("total_duration") // 实际总时长（秒）
+  shotCount     Int       @default(0) @map("shot_count") // 分镜数量
+  
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  completedAt   DateTime? @map("completed_at")
+  
+  // 关联
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shots         VideoShot[]
+  timelines     VideoTimeline[]
+  voiceoverScripts VoiceoverScript[]
+  
+  @@index([userId])
+  @@index([status])
+  @@index([videoType])
+  @@map("video_scripts")
+}
+
+// 视频脚本状态枚举
+enum VideoScriptStatus {
+  DRAFT       // 草稿
+  PLANNING    // 规划中
+  SHOOTING    // 拍摄中
+  EDITING     // 剪辑中
+  COMPLETED   // 已完成
+  ARCHIVED    // 已归档
+}
+
+// 视频类型枚举
+enum VideoType {
+  VLOG        // Vlog
+  TUTORIAL    // 教程
+  REVIEW      // 评测
+  INTERVIEW   // 访谈
+  SHORT_FILM  // 短片
+  COMMERCIAL  // 广告
+  DOCUMENTARY // 纪录片
+  LIVE        // 直播
+  OTHER       // 其他
+}
+
+// 视频分镜表
+model VideoShot {
+  id            String    @id @default(uuid())
+  scriptId      String    @map("script_id")
+  
+  // 基本信息
+  shotNumber    Int       @map("shot_number") // 分镜序号
+  title         String?   // 分镜标题
+  description   String    @db.Text // 画面描述
+  
+  // 镜头信息
+  shotType      ShotType  @default(MEDIUM) // 镜头类型
+  cameraAngle   CameraAngle? @map("camera_angle") // 拍摄角度
+  cameraMovement CameraMovement? @map("camera_movement") // 镜头运动
+  
+  // 时长信息
+  duration      Int       @default(3) // 时长（秒）
+  startTime     Int       @map("start_time") // 开始时间（秒，相对于脚本开始）
+  endTime       Int       @map("end_time") // 结束时间（秒）
+  
+  // 音频信息
+  audioType     AudioType @default(VOICEOVER) @map("audio_type") // 音频类型
+  audioContent  String?   @map("audio_content") @db.Text // 音频内容（口播稿）
+  musicNote     String?   @map("music_note") // 音乐/音效备注
+  
+  // 视觉元素
+  referenceImages String[] @map("reference_images") // 参考图片
+  props         String[]  // 道具列表
+  characters    String[]  // 出场人物
+  location      String?   // 拍摄地点
+  
+  // 备注
+  notes         String?   @db.Text // 导演备注
+  
+  // 状态
+  status        ShotStatus @default(PENDING)
+  
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  script        VideoScript @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+  
+  @@index([scriptId])
+  @@index([shotNumber])
+  @@index([startTime])
+  @@index([status])
+  @@unique([scriptId, shotNumber])
+  @@map("video_shots")
+}
+
+// 镜头类型枚举
+enum ShotType {
+  EXTREME_CLOSE_UP  // 大特写
+  CLOSE_UP          // 特写
+  MEDIUM_CLOSE_UP   // 中特写
+  MEDIUM            // 中景
+  MEDIUM_LONG       // 中全景
+  LONG              // 全景
+  EXTREME_LONG      // 大远景
+  OVER_SHOULDER     // 过肩镜头
+  POINT_OF_VIEW     // 主观视角
+  AERIAL            // 航拍
+  INSERT            // 插入镜头
+}
+
+// 拍摄角度枚举
+enum CameraAngle {
+  EYE_LEVEL         // 平视
+  LOW_ANGLE         // 仰视
+  HIGH_ANGLE        // 俯视
+  DUTCH_ANGLE       // 倾斜
+  OVERHEAD          // 顶视
+  BIRDS_EYE         // 鸟瞰
+  WORMS_EYE         // 虫视
+}
+
+// 镜头运动枚举
+enum CameraMovement {
+  STATIC            // 固定
+  PAN               // 摇镜头
+  TILT              // 俯仰
+  DOLLY             // 推拉
+  TRUCK             // 横移
+  CRANE             // 升降
+  HANDHELD          // 手持
+  STEADICAM         // 斯坦尼康
+  GIMBAL            // 云台
+  DRONE             // 无人机
+}
+
+// 音频类型枚举
+enum AudioType {
+  VOICEOVER     // 旁白
+  DIALOGUE      // 对白
+  MUSIC         // 音乐
+  SOUND_EFFECT  // 音效
+  SILENCE       // 静音
+  AMBIENT       // 环境音
+}
+
+// 分镜状态枚举
+enum ShotStatus {
+  PENDING       // 待拍摄
+  PLANNED       // 已规划
+  SHOOTING      // 拍摄中
+  COMPLETED     // 已完成
+  RETAKE        // 需重拍
+  CUT           // 已删减
+}
+
+// 视频时间轴表 - 用于存储时间轴编辑状态
+model VideoTimeline {
+  id            String    @id @default(uuid())
+  scriptId      String    @map("script_id")
+  
+  // 时间轴配置
+  zoomLevel     Float     @default(1.0) @map("zoom_level") // 缩放级别
+  pixelPerSecond Float    @default(10.0) @map("pixel_per_second") // 每秒像素数
+  visibleStart  Int       @default(0) @map("visible_start") // 可见区域开始时间
+  visibleEnd    Int       @default(300) @map("visible_end") // 可见区域结束时间
+  
+  // 轨道配置（JSON格式）
+  tracks        String    @db.Text // 轨道配置
+  
+  // 标记点
+  markers       String?   @db.Text // 标记点（JSON格式）
+  
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  script        VideoScript @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+  
+  @@unique([scriptId])
+  @@map("video_timelines")
+}
+
+// 口播稿表
+model VoiceoverScript {
+  id            String    @id @default(uuid())
+  scriptId      String    @map("script_id")
+  
+  // 口播稿内容
+  content       String    @db.Text // 完整口播稿内容
+  wordCount     Int       @default(0) @map("word_count") // 字数
+  estimatedDuration Int   @map("estimated_duration") // 预估时长（秒）
+  
+  // 语速配置
+  wordsPerMinute Int      @default(200) @map("words_per_minute") // 语速（字/分钟）
+  
+  // 分段信息（JSON格式）
+  segments      String    @db.Text // 分段信息，包含停顿点、语速变化等
+  
+  // 导出格式
+  teleprompterFormat String? @map("teleprompter_format") @db.Text // 提词器格式
+  
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  // 关联
+  script        VideoScript @relation(fields: [scriptId], references: [id], onDelete: Cascade)
+  
+  @@unique([scriptId])
+  @@map("voiceover_scripts")
+}
